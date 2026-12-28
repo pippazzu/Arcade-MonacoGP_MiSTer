@@ -109,8 +109,8 @@ end
 
 ///////// Controls /////////
 // MiSTer's joystick bits (CONF_STR's J1): 0 right, 1 left, 2 down, 3 up,
-// 4 Accelerate, 5 Gear, 6 Scoreboard, 7 Start, 8 Coin. The game takes them
-// active low. The analog pedal is the right stick's Y axis or the right
+// 4 Accelerate, 5 Gear, 6 Start, 7 Coin, 8 Scoreboard. The game takes them
+// active low (its joy_n[6] is Scoreboard). The analog pedal is the right stick's Y axis or the right
 // trigger. The left stick's X axis steers (monacogp_wheel.v).
 //
 // While the analog pedal is in use (the trigger past 8 of 255, or the stick
@@ -123,7 +123,7 @@ end
 wire       pedal_t_on = joystick_rt_analog_0 >= 8'd8;
 wire       pedal_y_on = joystick_r_analog_0[15] && joystick_r_analog_0[15:8] <= 8'hE0;
 wire       acc_masked = joystick_0[4] & ~(pedal_t_on | pedal_y_on);
-wire [6:0] joy_n = ~{joystick_0[6:5], acc_masked, joystick_0[3:0]};
+wire [6:0] joy_n = ~{joystick_0[8], joystick_0[5], acc_masked, joystick_0[3:0]};
 
 // One clock per picture line, for the wheel
 reg lhbl_l = 1'b0;
@@ -160,8 +160,8 @@ monacogp_game u_game(
 	.nv_wr        ( ioctl_wr & nv_dl & ~|ioctl_addr[26:10] ),
 	.nv_din       ( ioctl_din           ),
 	.joy_n        ( joy_n               ),
-	.start_n      ( ~joystick_0[7]      ),
-	.coin_n       ( ~joystick_0[8]      ),
+	.start_n      ( ~joystick_0[6]      ),
+	.coin_n       ( ~joystick_0[7]      ),
 	.pedal_y      ( joystick_r_analog_0[15:8] ),
 	.pedal_t      ( joystick_rt_analog_0 ),
 	.wheel_a      ( wheel[1]            ),

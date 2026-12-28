@@ -20,7 +20,7 @@ stimulus. It is not the complete game:
   the rank latches (K) and the display scan (J) are in too
   ([SHEET_I_LOGIC.md](SHEET_I_LOGIC.md)), with one correction (7H's DOWN
   clock, from Aldo's photo of the panel); the panel is drawn on screen
-  only while button 3 (Scoreboard) is held (`monacogp_panel.v`, not
+  only while button 5 (Scoreboard) is held (`monacogp_panel.v`, not
   original circuitry);
 - the handle board (96599) is in (31 October, `monacogp_handle.v`): its
   two optical sensors come from `mister/rtl/monacogp_wheel.v`, which a spinner, the

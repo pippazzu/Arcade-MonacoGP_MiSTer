@@ -77,7 +77,7 @@ def mra_text(manifest, pro=False):
         ("rotation","vertical (cw)"),
     ]:
         ET.SubElement(root,key).text=value
-    ET.SubElement(root,"buttons",names="Accelerate,Gear,Scoreboard,Start,Coin",default="A,B,Y,Start,Select")
+    ET.SubElement(root,"buttons",names="Accelerate,Gear,Start,Coin,Scoreboard",default="A,B,Start,Select,Y")
     rom=ET.SubElement(root,"rom",index="0",zip="monacogp.zip",md5="None")
     # monacogp_mem.v's order (rom00..rom19), which is what the core loads
     by_name={r["name"]:r for r in manifest["roms"]}

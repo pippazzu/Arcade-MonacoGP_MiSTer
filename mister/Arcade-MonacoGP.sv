@@ -67,8 +67,8 @@ localparam CONF_STR = {
 	"DIP;",
 	"-;",
 	"R[0],Reset;",
-	"J1,Accelerate,Gear,Scoreboard,Start,Coin;",
-	"jn,A,B,Y,Start,Select;",
+	"J1,Accelerate,Gear,Start,Coin,Scoreboard;",
+	"jn,A,B,Start,Select,Y;",
 	"V,v",`BUILD_DATE
 };
 

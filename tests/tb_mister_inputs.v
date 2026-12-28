@@ -8,9 +8,9 @@
 // No PROMs are loaded: none of this needs them.
 //
 // Checked:
-// - Coin (joystick bit 8) closes the coin switch, Start (bit 7) the credit
+// - Coin (joystick bit 7) closes the coin switch, Start (bit 6) the credit
 //   switch, Gear (bit 5) changes the lever over once per press, Scoreboard
-//   (bit 6) reaches the game; DIP bit 0 is the changeover switch.
+//   (bit 8) reaches the game; DIP bit 0 is the changeover switch.
 // - The pedal through the shell, as tests/tb_gtest_trigger.v has it for the
 //   stand-in alone: the trigger's four positions (0, 64, 128, 192), the
 //   right stick pushed up, the further of the two, stick down is nothing.
@@ -160,16 +160,16 @@ module tb_mister_inputs;
         if (sh.u_game.pro !== 1'b0 || sh.u_game.two_play !== 1'b0) fail("DIP file 00 00 not restored");
 
         // ---- buttons
-        @(negedge clk); joy[8] = 1; repeat(4) @(negedge clk);
+        @(negedge clk); joy[7] = 1; repeat(4) @(negedge clk);
         if (sh.u_game.coin_sw !== 1'b1) fail("Coin does not close the coin switch");
-        joy[8] = 0; repeat(4) @(negedge clk);
-        if (sh.u_game.coin_sw !== 1'b0) fail("coin switch stays closed");
-        joy[7] = 1; repeat(4) @(negedge clk);
-        if (sh.u_game.credit_sw !== 1'b1) fail("Start does not close the credit switch");
         joy[7] = 0; repeat(4) @(negedge clk);
+        if (sh.u_game.coin_sw !== 1'b0) fail("coin switch stays closed");
         joy[6] = 1; repeat(4) @(negedge clk);
-        if (sh.u_game.joy_n[6] !== 1'b0) fail("Scoreboard does not reach the game");
+        if (sh.u_game.credit_sw !== 1'b1) fail("Start does not close the credit switch");
         joy[6] = 0; repeat(4) @(negedge clk);
+        joy[8] = 1; repeat(4) @(negedge clk);
+        if (sh.u_game.joy_n[6] !== 1'b0) fail("Scoreboard does not reach the game");
+        joy[8] = 0; repeat(4) @(negedge clk);
         if (sh.u_game.high_gear !== 1'b0) fail("gear not low after reset");
         joy[5] = 1; repeat(4) @(negedge clk);
         if (sh.u_game.high_gear !== 1'b1) fail("Gear press: lever not in high");

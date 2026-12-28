@@ -35,8 +35,8 @@ Template_MiSTer's `sys/` and the MCR cores' `spinner.sv`
   2n is word n's low byte), then scoreptr.
 - **DIP switches:** index 254. **core_mod:** index 1, the low seven bits of
   the first byte.
-- **Controls:** MiSTer's joystick bits 4 Accelerate, 5 Gear, 6 Scoreboard,
-  7 Start, 8 Coin. The analog pedal is the right stick's Y axis or the right
+- **Controls:** MiSTer's joystick bits 4 Accelerate, 5 Gear, 6 Start,
+  7 Coin, 8 Scoreboard. The analog pedal is the right stick's Y axis or the right
   trigger. The left stick's X axis steers.
 - **OSD bit numbers:** 1 Flip screen, 2 Rotate screen, 13 Show Score & Time,
   14 Show Gear, 18 Back speaker, 19 Passing car R109, 34:32 Wheel speed.

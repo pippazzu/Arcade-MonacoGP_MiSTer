@@ -7,7 +7,7 @@
   <manufacturer>Sega</manufacturer>
   <category>Racing</category>
   <rotation>vertical (cw)</rotation>
-  <buttons names="Accelerate,Gear,Scoreboard,Start,Coin" default="A,B,Y,Start,Select" />
+  <buttons names="Accelerate,Gear,Start,Coin,Scoreboard" default="A,B,Start,Select,Y" />
   <rom index="0" zip="monacogp.zip" md5="None">
     <part name="pra125.ic59" crc="7a66ed4c" />
     <part name="pra126.ic65" crc="5d7a8f12" />
