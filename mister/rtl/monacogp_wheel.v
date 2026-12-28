@@ -12,8 +12,9 @@
 // that count a step at a time, at most one step per picture line (15.6 kHz),
 // as the Gray code 00, 01, 11, 10 (turning right) or back.
 //
-// Joystick right turns right; a spinner or mouse movement with a negative
-// value turns right too. OSD Wheel speed (speed, eight levels) sets both
+// Joystick right turns right, and so does a mouse movement to the right (a
+// positive value from MiSTer). A spinner movement with a negative value turns
+// right. OSD Wheel speed (speed, eight levels) sets both
 // how fast the joystick turns the wheel and how many steps each mouse or
 // spinner count is:
 //
@@ -125,7 +126,7 @@ module monacogp_wheel(
     wire [8:0] mdx = {ps2_mouse[4], ps2_mouse[15:8]};
     wire [7:0] mdx_lim = (mdx[8] && mdx < 9'h1C0) ? 8'hC0 :
                          (!mdx[8] && mdx > 9'd64) ? 8'd64 : mdx[7:0];
-    spinner #(.INC_NORMAL(0), .INC_FAST(0), .INC_SPINNER(-4)) u_spin_mouse(
+    spinner #(.INC_NORMAL(0), .INC_FAST(0), .INC_SPINNER(4)) u_spin_mouse(
         .clk      ( clk       ),
         .reset    ( reset     ),
         .minus    ( 1'b0      ),

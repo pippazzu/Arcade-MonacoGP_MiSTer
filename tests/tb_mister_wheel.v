@@ -7,8 +7,9 @@
 // steps (Normal 120 right and left, +1 139, +2 165, +3 203, -4 40, -3 60,
 // -2 80, -1 101, one more or less allowed for where the line count starts);
 // a spinner count of -1 is 4 steps right and +1 4 left at Normal, 1 step at
-// -4, 8 at +3; a mouse movement of -2 is 8 steps right; a mouse movement of
-// -100 is limited to 64 steps; reset puts the pair at 00.
+// -4, 8 at +3; a mouse movement of +1 is that many steps right and -1 left at
+// each Wheel speed (4, 5, 6, 8, 1, 2, 2, 3); a mouse movement of +100 or -100
+// is limited to 64 steps; reset puts the pair at 00.
 // The left analog stick over 20 frames at Normal (240 steps at full speed):
 // nothing below 16, 60 steps from 16, 120 from 32, 180 from 48 and 240 from
 // 64 to 127, the same to the left, and the same quarters at +3 and -4; the
@@ -43,7 +44,7 @@ module tb_mister_wheel;
     function integer gray(input [1:0] g);
         gray = g == 2'b00 ? 0 : g == 2'b01 ? 1 : g == 2'b11 ? 2 : 3;
     endfunction
-    integer steps = 0, errors = 0, d, k;
+    integer steps = 0, errors = 0, d, k, d_m;
     reg [1:0] abl = 2'b00;
     always @(posedge clk) begin
         if (ab !== abl && !reset) begin
@@ -150,14 +151,24 @@ module tb_mister_wheel;
         check_steps(8, "spinner -1 at +3");
         @(negedge clk); speed = 0;
         // mouse: bit 24 toggles with each packet; X in {bit 4, bits 15:8}
-        @(negedge clk); mouse = {~mouse[24], 8'd0, 8'hFE, 3'd0, 1'b1, 4'd0}; settle;
-        check_steps(8, "mouse -2");
+        // positive is a movement to the right
+        for (k = 0; k < 8; k = k + 1) begin
+            d_m = k == 0 ? 4 : k == 1 ? 5 : k == 2 ? 6 : k == 3 ? 8 :
+                  k == 4 ? 1 : k == 5 ? 2 : k == 6 ? 2 : 3;
+            @(negedge clk); speed = k; mouse = {~mouse[24], 8'd0, 8'h01, 3'd0, 1'b0, 4'd0}; settle;
+            check_steps(d_m, "mouse +1, each speed");
+            @(negedge clk); mouse = {~mouse[24], 8'd0, 8'hFF, 3'd0, 1'b1, 4'd0}; settle;
+            check_steps(-d_m, "mouse -1, each speed");
+        end
+        @(negedge clk); speed = 0;
+        @(negedge clk); mouse = {~mouse[24], 8'd0, 8'h64, 3'd0, 1'b0, 4'd0}; settle;
+        check_steps(64, "mouse +100 (limited)");
         @(negedge clk); mouse = {~mouse[24], 8'd0, 8'h9C, 3'd0, 1'b1, 4'd0}; settle;
-        check_steps(64, "mouse -100 (limited)");
+        check_steps(-64, "mouse -100 (limited)");
         @(negedge clk); reset = 1; repeat (4) @(posedge clk);
         if (ab !== 2'b00) begin $display("FAIL reset: ab=%b", ab); errors = errors + 1; end
         if (errors) $fatal(1, "%0d wheel errors", errors);
-        $display("PASS wheel: single Gray steps only; joystick steps over 10 frames at all eight Wheel speeds (Normal 120 both ways); left stick at 0, 25, 50, 75 and 100 %% of them both ways, over left and right; spinner -1/+1 = 4 steps right/left at Normal, 1 at -4, 8 at +3; mouse -2 = 8 steps right; mouse -100 limited, 64 steps; reset at 00");
+        $display("PASS wheel: single Gray steps only; joystick steps over 10 frames at all eight Wheel speeds (Normal 120 both ways); left stick at 0, 25, 50, 75 and 100 %% of them both ways, over left and right; spinner -1/+1 = 4 steps right/left at Normal, 1 at -4, 8 at +3; mouse +1/-1 = right/left at all eight Wheel speeds; mouse +100/-100 limited, 64 steps; reset at 00");
         $finish;
     end
 endmodule

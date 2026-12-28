@@ -23,7 +23,7 @@
 //   way (32) for two frames gives half of that, with right pressed too, and
 //   its Y axis does nothing. A spinner count of -2 at
 //   Normal (8 steps) gives 2 right pulses. A mouse movement of +8 (32 steps
-//   left) gives left pulses only; their number is printed, not checked (the
+//   right) gives right pulses only; their number is printed, not checked (the
 //   sensors move one step a line then, faster than the handle board's
 //   pulse and clear, about 0.44 ms).
 // - The DIP file: the Pro MRA's 00 80 selects the Pro board, bit 14 (RAM
@@ -223,11 +223,11 @@ module tb_mister_inputs;
         @(negedge clk); spinner = {~spinner[8], 8'hFE}; settle;
         check_pulses(0, 2, 0, "spinner -2, Normal");
         @(negedge clk); mouse = {~mouse[24], 8'd0, 8'd8, 3'b000, 1'b0, 4'b1000}; settle; settle;
-        if (hl == 0 || hr != 0) begin
-            $display("FAIL mouse +8: %0d left, %0d right pulses, expected left only", hl, hr);
+        if (hr == 0 || hl != 0) begin
+            $display("FAIL mouse +8: %0d left, %0d right pulses, expected right only", hl, hr);
             errors = errors + 1;
         end else
-            $display("  mouse +8 (32 steps left): %0d left pulses (not checked)", hl);
+            $display("  mouse +8 (32 steps right): %0d right pulses (not checked)", hr);
         hl = 0; hr = 0;
         end
 
