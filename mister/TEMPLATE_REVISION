@@ -1,6 +1,6 @@
 https://github.com/MiSTer-devel/Template_MiSTer
-d6324f239f43d3b357ddcd82326e10533e32af6e
-2026-11-20 Fix screen_rotate's triple buffering (#126)
+811fc6e597f3d1c7116d9205aef14ab466377f4a
+2026-12-28 ascal: fix flicker at small HDMI modes (#131)
 sys/ is copied unchanged from this revision. rtl/pll.v, rtl/pll.qip and
 rtl/pll/ are Template's rtl/pll files with one change: pll_0002.v's
 output_clock_frequency0 is 42.954545 MHz (Template: 20 MHz).
