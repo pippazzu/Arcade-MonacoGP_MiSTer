@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Check the sound-board run (tests/tb_sound.v):
-  1. jtmonacogp_snd_mix.vh is what d4_fixed.py generates now;
+  1. monacogp_snd_mix.vh is what d4_fixed.py generates now;
   2. the gates held for each step follow the D-4 gate equations from the
      inputs taken for that step, and (tb_sound only) every combination of
      the five gate inputs occurred;
@@ -13,7 +13,7 @@
      the back-sound contact as the testbench saw the module take them, and
      D-5's PROM from the image the testbench loaded), bit for bit;
   4. a sample comes every ten steps;
-  5. jtmonacogp_snd_d5.vh is what d5_fixed.py generates now, and (tb_sound
+  5. monacogp_snd_d5.vh is what d5_fixed.py generates now, and (tb_sound
      only) the hi-score tune played with the alarm line both high and low.
 The samples are written to OUT/NAME.wav (SOUND OUT) and OUT/NAME_back.wav
 (BACK SOUND OUT), 48 kHz, 16-bit mono, to listen to.
@@ -35,12 +35,12 @@ GATES=["my_car_on","shift_a","mute","explo_t","skid_on"]
 def main():
     out=Path(sys.argv[1]); name=sys.argv[2]; rom=sys.argv[3]
     with tempfile.TemporaryDirectory() as td:
-        for fn,gen in (("jtmonacogp_snd_mix.vh",D.write_vh),("jtmonacogp_snd_d5.vh",D5.write_vh)):
+        for fn,gen in (("monacogp_snd_mix.vh",D.write_vh),("monacogp_snd_d5.vh",D5.write_vh)):
             vh=Path(td)/fn; gen(vh)
             if not filecmp.cmp(vh,ROOT/"cores/monacogp/hdl"/fn,shallow=False):
                 print(f"FAIL: {fn} differs from its generator's output; regenerate it")
                 sys.exit(1)
-    print("jtmonacogp_snd_mix.vh and jtmonacogp_snd_d5.vh match their generators")
+    print("monacogp_snd_mix.vh and monacogp_snd_d5.vh match their generators")
     rows=[[int(x) for x in l.split()] for l in (out/f"{name}_steps.txt").read_text().splitlines()]
     s=D.SoundFixed(prom=M5.load_prom_hex(rom)); bad=0; combos=set(); samples=[]; back=[]; last=-1
     lows=0; rescs=0; slips=0; his=0; mutes=0; tune={}

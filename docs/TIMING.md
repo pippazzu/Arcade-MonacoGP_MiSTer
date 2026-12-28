@@ -104,7 +104,8 @@ differences, both errors in the redraw:
   inverted inputs, a NOR that is high when V7..V4 are all zero, as implemented.
   The redraw makes the same NAND-for-NOR substitution for sheet G IC57.
 
-The current implementation uses an accumulator at the framework's 48 MHz clock.
+The core runs at 42.954545 MHz with one pixel enable every six clocks
+(`mister/rtl/monacogp_cen.v`). The sheet benches use an accumulator at 48 MHz.
 There are exactly 1,430,500 master enables and 715,250 pixel enables per
 4,800,000 host cycles. Pixel intervals alternate between six and seven host
 cycles. This preserves the average rate, **not** the original crystal's uniform
@@ -112,18 +113,11 @@ period. Dedicated PLL work and a MiSTer output test remain before claiming
 hardware timing fidelity.
 
 The enable generator has no reset and runs from configuration, like the X1
-oscillator it stands for. This is required by JTFRAME: without
-`JTFRAME_PXLCLK`, the core's own `pxl_cen` drives `jtframe_reset`, which
-releases the game reset only after counting pixel enables. Until 18 October
-2026 the generator was held in reset by the game reset, so the reset never
-released and the MiSTer received no video. `tests/tb_board.v` (run by
-`scripts/check_jtframe.py`) checks the release through the pinned JTFRAME
-modules.
+oscillator it stands for.
 
-The H/V counters in `jtmonacogp_timing` still start from a fixed state under
-the game reset, so the video stops while JTFRAME holds the game in reset (at
-power-up and during an MRA load). JTFRAME's `jtframe_resync` then needs a few
-frames to settle, and a CRT may roll briefly. The original counters have no
+The H/V counters in `monacogp_timing` still start from a fixed state under
+the game reset, so the video stops while the game is held in reset (at
+power-up and during an MRA load), and a CRT may roll briefly. The original counters have no
 global reset; letting them run through the reset is listed in
 [CIRCUIT_STATUS.md](CIRCUIT_STATUS.md).
 
@@ -137,7 +131,7 @@ prove a misread wire or crystal annotation correct.
 The RTL reset deliberately enters the stable sequence at H=$098, V=$010.
 Original power-on transients, capacitor pulse shaping (C14/C19/C8/C13 etc.),
 composite-sync gate propagation and analog output behavior are not reproduced.
-HS/VS use the positive pulse convention expected by JTFRAME; blank enables are
+HS/VS use the positive pulse convention; blank enables are
 high during the active display.
 
 MAME's Monaco GP source is useful for PROM identity, but its video timing is

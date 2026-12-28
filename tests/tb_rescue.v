@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Sheet M rescue car, signs, lives and bridge. The RTL (jtmonacogp_rescue.v)
+// Sheet M rescue car, signs, lives and bridge. The RTL (monacogp_rescue.v)
 // and the pin-wired reference (tests/sheet_m_reference.v) see the same
 // stimulus on the real sheet E raster.
 //
@@ -37,7 +37,7 @@ module tb_rescue #(parameter integer FAST = 1, FRAMES = 30, PIC0 = 20, NPIC = 3,
     always #10.416666667 clk=~clk;                   // 48 MHz
     localparam integer N18 = FAST ? 143 : 143293;
 
-    // PR-138..PR-141 as stored in the core (banks 13..16 of jtmonacogp_proms.v)
+    // PR-138..PR-141 as stored in the core (banks 13..16 of monacogp_proms.v)
     reg wr=0;
     reg [25:0] wa=0;
     reg [7:0] wd=0;
@@ -45,16 +45,16 @@ module tb_rescue #(parameter integer FAST = 1, FRAMES = 30, PIC0 = 20, NPIC = 3,
     reg [1023:0] path, outdir;
     wire [8:0] a138, a139, a140;
     wire [7:0] q138, q139, q140, q141;
-    jtmonacogp_prom #(.BASE(6656)) u_pr138(.clk(clk),.addr(a138),.q(q138),.wr(wr),.wr_addr(wa),.wr_data(wd));
-    jtmonacogp_prom #(.BASE(7168)) u_pr139(.clk(clk),.addr(a139),.q(q139),.wr(wr),.wr_addr(wa),.wr_data(wd));
-    jtmonacogp_prom #(.BASE(7680)) u_pr140(.clk(clk),.addr(a140),.q(q140),.wr(wr),.wr_addr(wa),.wr_data(wd));
-    jtmonacogp_prom #(.BASE(8192)) u_pr141(.clk(clk),.addr(a140),.q(q141),.wr(wr),.wr_addr(wa),.wr_data(wd));
+    monacogp_prom #(.BASE(6656)) u_pr138(.clk(clk),.addr(a138),.q(q138),.wr(wr),.wr_addr(wa),.wr_data(wd));
+    monacogp_prom #(.BASE(7168)) u_pr139(.clk(clk),.addr(a139),.q(q139),.wr(wr),.wr_addr(wa),.wr_data(wd));
+    monacogp_prom #(.BASE(7680)) u_pr140(.clk(clk),.addr(a140),.q(q140),.wr(wr),.wr_addr(wa),.wr_data(wd));
+    monacogp_prom #(.BASE(8192)) u_pr141(.clk(clk),.addr(a140),.q(q141),.wr(wr),.wr_addr(wa),.wr_data(wd));
 
     wire pcen, p2cen;
     wire [8:0] h,v,x,y,hp,vp;
     wire hb,vb,hs,vs;
-    jtmonacogp_cen u_cen(.clk(clk),.cen14(p2cen),.cen7(pcen));
-    jtmonacogp_timing u_timing(.clk(clk),.rst(rst),.pxl_cen(pcen),.h(h),.v(v),
+    monacogp_x1_cen u_cen(.clk(clk),.cen14(p2cen),.cen7(pcen));
+    monacogp_timing u_timing(.clk(clk),.rst(rst),.pxl_cen(pcen),.h(h),.v(v),
         .hblank(hb),.vblank(vb),.hs(hs),.vs(vs),.x(x),.y(y),.hpos(hp),.vpos(vp));
 
     // ---------------- Stimulus (changes at pxl_cen)
@@ -71,7 +71,7 @@ module tb_rescue #(parameter integer FAST = 1, FRAMES = 30, PIC0 = 20, NPIC = 3,
     wire [20:0] d_out;
     wire [21:0] d_dbg;
     wire busy, d_plus_n;
-    jtmonacogp_rescue #(.IC18_PIXELS(N18)) dut(
+    monacogp_rescue #(.IC18_PIXELS(N18)) dut(
         .clk(clk),.rst(rst),.pxl_cen(pcen),.h(h),.v(v),.hs(hs),.vdec_n(vd),.mh(mh),
         .vs4(vs4),.vs16(vs16),.vs32(vs32),.vs64(vs64),
         .extend(extend),.extend_n(~extend),.game_n(game_n),.coin_in_n(coin_n),.ex_signal_cp_n(excp_n),

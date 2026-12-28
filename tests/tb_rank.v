@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Sheet I (score counter, high-score memory and ranking) and sheet K (rank
-// latches): the RTL (jtmonacogp_score.v, jtmonacogp_rank.v,
-// jtmonacogp_ranks.v) against the pin-wired references
+// latches): the RTL (monacogp_score.v, monacogp_rank.v,
+// monacogp_ranks.v) against the pin-wired references
 // (tests/sheet_i_score_reference.v, tests/sheet_i_rank_reference.v,
 // tests/sheet_k_reference.v), on the same inputs.
 //
@@ -92,7 +92,7 @@ module tb_rank #(
     wire [79:0] kq;
     wire tenk, trs, sflag;
     wire [15:0] srs;
-    jtmonacogp_score u_score(.clk(clk),.rst(rst),.pxl_cen(cen7),.score_cp_n(scp_n),.coin_test_n(ct_n),
+    monacogp_score u_score(.clk(clk),.rst(rst),.pxl_cen(cen7),.score_cp_n(scp_n),.coin_test_n(ct_n),
         .ini_reset_n(ir_n),.pro(pro),.ram_reset_n(rr_n),
         .digits(p),.s100(s100),.s100_d2(s2),.sp_cont(spc));
     // the 2111s; the cycle-exact read of the bench's clock, where each clock is an enable
@@ -103,14 +103,14 @@ module tb_rank #(
     integer ri;
     initial for (ri = 0; ri < 256; ri = ri + 1) ram_m[ri] = 16'd0;
     always @(posedge clk) if (ram_we) ram_m[ram_a] <= ram_di;
-    jtmonacogp_rank #(.DOWN_INV(DOWN_INV),.TRS_W(TRS_W)) u_rank(.clk(clk),.rst(rst),.cen14(1'b1),.h5(h5),.v2(v2),
+    monacogp_rank #(.DOWN_INV(DOWN_INV),.TRS_W(TRS_W)) u_rank(.clk(clk),.rst(rst),.cen14(1'b1),.h5(h5),.v2(v2),
         .vs16(vs16),.game(game),.coin_test_n(ct_n),.ini_reset_n(ir_n),.p(p),
         .pro(pro),.game_end_n(ge_n),.ram_reset_n(rr_n),.tenk(tenk),.trs(trs),
         .d(d),.rank_ck(ck),
         .latch_cl(lcl),.n(n),.r(r),.flash(fl),.searching(srch),
         .ram_addr(ram_a),.ram_din(ram_di),.ram_we(ram_we),.ram_dout(ram_m[ram_a]),
         .ptr_din(),.ptr_we(),.ptr_dout(8'd0));
-    jtmonacogp_ranks #(.SRS_GE(SRS_GE)) u_ranks(.clk(clk),.rst(rst),.d(d),.ck(ck),.latch_cl(lcl),
+    monacogp_ranks #(.SRS_GE(SRS_GE)) u_ranks(.clk(clk),.rst(rst),.d(d),.ck(ck),.latch_cl(lcl),
         .pro(pro),.p(p),.trs(trs),.q(kq),.srs(srs),.srs_flag(sflag));
 
     // ------------------------------------------------ references
@@ -176,7 +176,7 @@ module tb_rank #(
             $fatal(1, "rank mismatch at %0t: RTL ck %b cl %b n %h r %h fl %b s %b, REF ck %b cl %b n %h r %h fl %b s %b",
                    $time, ck, lcl, n, r, fl, srch, rck, rlcl, rn, rr, rfl, rsrch);
         // the RTL latches take a rank line's rising edge at the next host
-        // clock (jtmonacogp_ranks.v), one clock after the 74174s
+        // clock (monacogp_ranks.v), one clock after the 74174s
         if (kq !== rkq_l)
             $fatal(1, "sheet K mismatch at %0t: RTL %h REF (one clock before) %h", $time, kq, rkq_l);
         rkq_l = rkq;

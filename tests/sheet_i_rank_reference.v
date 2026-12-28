@@ -12,7 +12,7 @@
 // delays. Unconnected TTL inputs read high (`RTTL`).
 //
 // DOWN_INV = 1 puts an inverter between 12D pin 6 and 7H pin 4 (the
-// correction described in jtmonacogp_rank.v); 0 is the drawing.
+// correction described in monacogp_rank.v); 0 is the drawing.
 //
 // PRO = 1: the Pro board's sheet I (manual 420-0525, PDF page 18), wired
 // from pro/docs/trace/SHEET_I_TRACE.md: 73, 91, 83 (resets, LATCH CL.),

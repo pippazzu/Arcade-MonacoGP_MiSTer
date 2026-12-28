@@ -1,36 +1,36 @@
 # Connected sheets (display 5)
 
-`cores/monacogp/hdl/jtmonacogp_game.v` connects the sheet modules to each
+`mister/rtl/monacogp_game.v` connects the sheet modules to each
 other behind the OSD *Display* options **Connected sheets** (the picture in
-sheet C's colours, `jtmonacogp_colour.v`, [SHEET_C_LOGIC.md](SHEET_C_LOGIC.md))
+sheet C's colours, `monacogp_colour.v`, [SHEET_C_LOGIC.md](SHEET_C_LOGIC.md))
 and **Connected false colour** (the same in development colours): sheets A
-(`jtmonacogp_coin.v`), B (`jtmonacogp_motion.v`), D
-(`jtmonacogp_scenery.v`), E (`jtmonacogp_timing.v`), F
-(`jtmonacogp_control.v`), G (`jtmonacogp_player.v`), H
-(`jtmonacogp_cars.v`) and, since 30 October, M (`jtmonacogp_rescue.v`:
+(`monacogp_coin.v`), B (`monacogp_motion.v`), D
+(`monacogp_scenery.v`), E (`monacogp_timing.v`), F
+(`monacogp_control.v`), G (`monacogp_player.v`), H
+(`monacogp_cars.v`) and, since 30 October, M (`monacogp_rescue.v`:
 rescue car, signs, lives, bridge; [SHEET_M_LOGIC.md](SHEET_M_LOGIC.md)).
 This is the first time the sheets drive each other instead of test
 stimulus. It is not the complete game:
-- the picture is sheet C's; the second display keeps `jtmonacogp_gview.v`'s
+- the picture is sheet C's; the second display keeps `monacogp_gview.v`'s
   false colours, in an order of its own, for development;
-- sheet I's score counter is in (31 October, `jtmonacogp_score.v`): the
+- sheet I's score counter is in (31 October, `monacogp_score.v`): the
   score from sheet F's /SCORE CP, stopping at 9999, gives S-100-A..D (D),
   S-100-D' (A, pad A30) and SP. CONT. (H, set at 6000). Since 1 November
   the rest of sheet I (high-score memory, search, ranks, N, R, flashing),
   the rank latches (K) and the display scan (J) are in too
   ([SHEET_I_LOGIC.md](SHEET_I_LOGIC.md)), with one correction (7H's DOWN
   clock, from Aldo's photo of the panel); the panel is drawn on screen
-  only while button 3 (Scoreboard) is held (`jtmonacogp_panel.v`, not
+  only while button 3 (Scoreboard) is held (`monacogp_panel.v`, not
   original circuitry);
-- the handle board (96599) is in (31 October, `jtmonacogp_handle.v`): its
-  two optical sensors come from JTFRAME's dial, which a spinner, the mouse
-  or the joystick's left/right turn (STEERING_TRACE.md);
+- the handle board (96599) is in (31 October, `monacogp_handle.v`): its
+  two optical sensors come from `mister/rtl/monacogp_wheel.v`, which a spinner, the
+  mouse or the joystick's left/right turn (STEERING_TRACE.md);
 - sheet G draws the player car, the headlight, the explosion and the
   splash (31 October, SHEET_G_LOGIC.md);
 - the sound board is in as far as sheets D-3 and D-4 (1 November,
   SOUND_LOGIC.md): D-4's gates, D-3's MY CAR SOUND, D-4's explosion, skid
   tone and EXTEND beep (EX.CP from sheet A), the mixer and SOUND OUT, on
-  JTFRAME's audio output; D-6 and D-7's other cars (2 November), whose
+  the core's audio output; D-6 and D-7's other cars (2 November), whose
   pad C takes sheet H's /F-SOUND; D-2's rescue siren and back sound
   (2 November), whose pad P takes sheet M's /RESCUE CP; pad R (BACK SOUND
   OUT) as a second channel; D-1's slip zone (2 November), whose pad J
@@ -129,7 +129,7 @@ meet on the same raster position, the game module lines them up:
 
 ## Stand-ins (not original circuitry)
 
-`jtmonacogp_gtest.v`, active only in the connected view:
+`monacogp_gtest.v`, active only in the connected view:
 
 | Line | Stand-in |
 |---|---|
@@ -139,15 +139,14 @@ meet on the same raster position, the game module lines them up:
 | shift lever | up: high gear (NC closed), down: low gear (NO closed), button 2 changes over |
 | IC27 pin 3, IC51 pin 3 (not drawn) | high |
 
-The handle board's pulses come from the dial. JTFRAME's joystick emulation
-steps the dial 16 times a frame at its highest sensitivity (12, 8 and 4 at
-the others; `JTFRAME_DIAL_EMUSENS=16`, twice JTFRAME's default at Aldo's
-request, 3 November 2026), four handle pulses a frame; the real rate depends on how fast the wheel turns and on the
+The handle board's pulses come from `mister/rtl/monacogp_wheel.v`: 12 wheel
+steps a frame from the joystick at the Normal wheel speed, three handle
+pulses a frame; the real rate depends on how fast the wheel turns and on the
 slotted disc, which is not drawn.
 
 ## Tests
 
-`tests/tb_play.v` (`play` in `scripts/run_tests.py`) runs the game module
+The earlier whole-game bench (`tb_play.v`, in release 20261107) ran the game module
 with `FAST = 1` (one-shot capacitors / 1000, the 555's / 100). See its
 header for the checks.
 

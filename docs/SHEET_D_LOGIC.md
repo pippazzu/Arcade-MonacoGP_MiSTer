@@ -1,6 +1,6 @@
-# Sheet D logic (jtmonacogp_scenery)
+# Sheet D logic (monacogp_scenery)
 
-`cores/monacogp/hdl/jtmonacogp_scenery.v` implements every gate, latch,
+`cores/monacogp/hdl/monacogp_scenery.v` implements every gate, latch,
 flip-flop, counter and PROM path of sheet D (96578-P, manual 420-0358, PDF
 page 31) from the consolidated pin list in
 [trace/SHEET_D_TRACE.md](trace/SHEET_D_TRACE.md). Since 29 October it is in
@@ -9,7 +9,7 @@ sheet B and a test stimulus (see "In the core" below); no other sheet uses
 its outputs yet. Its inputs come from
 sheets B (MH, M1V, M2V and their load lines, V-(4)), E (/HS, V7, /V8), A
 (/COIN IN), C (EXTEND) and I (S-100-A..D). Its outputs go to sheets B, C,
-F, G, H and M. PR-134 to PR-137 are banks 9 to 12 of `jtmonacogp_proms.v`
+F, G, H and M. PR-134 to PR-137 are banks 9 to 12 of `monacogp_proms.v`
 (offsets 4608, 5120, 5632, 6144).
 
 ## What the sheet does
@@ -147,7 +147,7 @@ watches, so in the step in which IC34 pin 10 clears them, IC49 still shows
 the same stimulus:
 
 - Raster: the real sheet E raster.
-- M1V, M2V and their load lines: from the sheet B RTL (`jtmonacogp_motion.v`)
+- M1V, M2V and their load lines: from the sheet B RTL (`monacogp_motion.v`)
   with /IN RESET low, so they move a line every frame.
 - Sheet B's VSEL input /TUNNEL & BRIDGE: sheet D's own output.
 - The reference is wired IC by IC and pin by pin from the pin list, with
@@ -237,7 +237,7 @@ yet.
 
 ## In the core
 
-`jtmonacogp_game.v` instantiates sheets B and D. `jtmonacogp_stest.v` is a
+`monacogp_game.v` instantiates sheets B and D. `monacogp_stest.v` is a
 test stimulus for the sheets they need that are not built (A, C, H, I). It
 is not original circuitry:
 - /COIN IN low, /GAME low, /EX. SIGNAL high, EXTEND high: a game in
@@ -249,7 +249,7 @@ is not original circuitry:
 M1V and M2V start at D0 and 40 after reset, as in the tests, so that the
 road is on screen.
 
-`jtmonacogp_sview.v` draws the outputs in the false colours of the test
+`monacogp_sview.v` draws the outputs in the false colours of the test
 pictures, with sheet B's two text outputs over them. The raster is not
 rotated: the road runs along H. Sheet D's picture sits one pixel to the
 right of the raster position (its outputs are for the previous pixel); in
@@ -264,8 +264,7 @@ the two readings can be compared on a monitor.
 clock it checks the data that PR-133 to PR-137 return against the PROM
 image, and that both copies give the same addresses. Quartus 17.0 Lite
 compiles the whole game module for Cyclone V (virtual pins): 1 395 ALMs,
-and setup slack of at least 9.5 ns at 48 MHz. No MiSTer build includes the
-view yet: the RBF needs the JTFRAME Docker flow.
+and setup slack of at least 9.5 ns at 48 MHz.
 
 ## Open items
 

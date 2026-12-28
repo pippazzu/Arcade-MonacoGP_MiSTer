@@ -33,7 +33,7 @@ import player_image_checks as pic  # noqa: E402
 LINE, FRAME_PIXELS = 456, 456 * 264
 TW_PIXELS = 0.28 * 47.0 * 1.0e7 * (1 + 0.7 / 47.0) * 1e-9 * 7152500  # IC119
 X0, Y0, WX, WY = 160, 100, 164, 104      # dump origin, window origin
-SLICK = (166, 171, 116, 121)              # x0, x1, y0, y1 (jtmonacogp_ptest.v)
+SLICK = (166, 171, 116, 121)              # x0, x1, y0, y1 (monacogp_ptest.v)
 NAMES = ('pra127', 'pra128', 'pra129', 'pra130')
 
 

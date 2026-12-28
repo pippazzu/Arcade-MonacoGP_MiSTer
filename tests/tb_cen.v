@@ -4,7 +4,7 @@ module tb_cen;
     reg clk=0;
     always #5 clk=~clk;
     wire c14,c7;
-    jtmonacogp_cen dut(.clk(clk),.cen14(c14),.cen7(c7));
+    monacogp_x1_cen dut(.clk(clk),.cen14(c14),.cen7(c7));
     integer n,n14=0,n7=0,last=-1,spacing;
     initial begin
         repeat(2) @(negedge clk);

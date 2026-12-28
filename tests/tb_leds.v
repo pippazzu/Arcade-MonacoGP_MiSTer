@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Sheet J (score display scan, selection and decoding): jtmonacogp_leds.v
+// Sheet J (score display scan, selection and decoding): monacogp_leds.v
 // against the pin-wired reference tests/sheet_j_reference.v. V2 comes from a
 // 456 x 264 raster at 7 MHz; every few lines the rank, score, N, R, timer
 // and FLASH inputs take new random values (all sixteen codes, so the 7448's
@@ -28,7 +28,7 @@ module tb_leds #(parameter integer FRAMES = 40);
     wire [2:0] scan, rscan;
     wire [7:0] row, rrow;
     wire [27:0] seg, rseg;
-    jtmonacogp_leds uut(.clk(clk), .rst(rst), .pxl_cen(cen7), .v2(v2), .ranks(ranks), .p(p), .n(n), .r(r),
+    monacogp_leds uut(.clk(clk), .rst(rst), .pxl_cen(cen7), .v2(v2), .ranks(ranks), .p(p), .n(n), .r(r),
         .t1(t1), .t2(t2), .flash(flash), .scan(scan), .row_on(row), .seg(seg));
     sheet_j_reference ref_j(.v2(v2), .ranks(ranks), .p(p), .n(n), .r(r), .t1(t1), .t2(t2), .flash(flash),
         .scan(rscan), .row_on(rrow), .seg(rseg));

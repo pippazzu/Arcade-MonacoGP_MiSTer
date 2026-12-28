@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// The accelerator stand-in (jtmonacogp_gtest.v) with the analog right trigger:
+// The accelerator stand-in (monacogp_gtest.v) with the analog right trigger:
 // the pedal's four positions at the same travel as the right stick, the larger
 // of the two winning, one position at a time.
 `timescale 1ns/1ps
@@ -9,7 +9,7 @@ module tb_gtest_trigger;
     reg [7:0] stick=0, trig=0;
     reg [5:0] joy=6'h3f;
     wire [1:0] acce;
-    jtmonacogp_gtest dut(.clk(clk),.rst(rst),.enable(1'b1),.joy_n(joy),.pedal_y(stick),.pedal_t(trig),
+    monacogp_gtest dut(.clk(clk),.rst(rst),.enable(1'b1),.joy_n(joy),.pedal_y(stick),.pedal_t(trig),
         .coin_n(1'b1),.start_n(1'b1),.service_n(1'b1),.tilt_in_n(1'b1),.dip_two_play(1'b0),
         .coin_sw(),.test_sw(),.credit_sw(),.two_play(),.tilt_n(),.acce_ab(acce),
         .shift_no(),.shift_nc(),.high_gear(),.ic27_3(),.ic51_3());

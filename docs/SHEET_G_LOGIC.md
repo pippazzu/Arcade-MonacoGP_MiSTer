@@ -1,11 +1,11 @@
-# Sheet G headlight, explosion and splash (jtmonacogp_effects)
+# Sheet G headlight, explosion and splash (monacogp_effects)
 
-`cores/monacogp/hdl/jtmonacogp_effects.v` implements the part of sheet G
+`cores/monacogp/hdl/monacogp_effects.v` implements the part of sheet G
 (96577-P, manual 420-0358, PDF page 27) that is not the player car: PR-125
 with its comparators (headlight), PR-126 with IC64 (explosion) and PR-131
 with IC70 (splash), from the pin tables in
 [trace/SHEET_G_TRACE.md](trace/SHEET_G_TRACE.md). The player-car path is
-`jtmonacogp_player.v` ([trace](trace/SHEET_G_PLAYER.md)); this module uses
+`monacogp_player.v` ([trace](trace/SHEET_G_PLAYER.md)); this module uses
 its counters HC and VC and its windows. Its five outputs go to sheet C in
 the *Connected sheets* display ([CONNECTED.md](CONNECTED.md)).
 

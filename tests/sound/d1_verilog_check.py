@@ -6,7 +6,7 @@ reference.
   d1_verilog_check.py stim OUTDIR [STEPS]   write the testbench's inputs
                                             (OUTDIR/d1_stim.txt)
   d1_verilog_check.py check OUTDIR          check tests/tb_snd_d1.v's run:
-      1. jtmonacogp_snd_d1.vh is what d1_fixed.py generates now;
+      1. monacogp_snd_d1.vh is what d1_fixed.py generates now;
       2. every step of OUTDIR/snd_d1_steps.txt equals the fixed-point twin
          (d1_fixed.D1Fixed at the reference's VR7 setting), bit for bit;
       3. (full run) its window features are within the tolerances of the
@@ -41,10 +41,10 @@ def check(outdir):
         print(f"FAIL: VR7 in the core ({M.VR7_A7}) is not the SPICE reference's ({R.REF_A7})")
         sys.exit(1)
     with tempfile.TemporaryDirectory() as td:
-        X.write_vh(Path(td)/"jtmonacogp_snd_d1.vh")
-        if not filecmp.cmp(Path(td)/"jtmonacogp_snd_d1.vh",
-                           ROOT/"cores/monacogp/hdl/jtmonacogp_snd_d1.vh",shallow=False):
-            print("FAIL: jtmonacogp_snd_d1.vh differs from what d1_fixed.py generates")
+        X.write_vh(Path(td)/"monacogp_snd_d1.vh")
+        if not filecmp.cmp(Path(td)/"monacogp_snd_d1.vh",
+                           ROOT/"cores/monacogp/hdl/monacogp_snd_d1.vh",shallow=False):
+            print("FAIL: monacogp_snd_d1.vh differs from what d1_fixed.py generates")
             sys.exit(1)
     tw=X.D1Fixed(); n=0; bad=0; rows=[]; latest=0
     lines=(out/"snd_d1_steps.txt").read_text().splitlines()

@@ -149,10 +149,10 @@ def check(outdir):
     with tempfile.TemporaryDirectory() as td:
         X.write_vh(td)
         for n in ("noise","band","expl"):
-            f=f"jtmonacogp_snd_{n}.vh"
+            f=f"monacogp_snd_{n}.vh"
             if not filecmp.cmp(Path(td)/f,ROOT/"cores/monacogp/hdl"/f,shallow=False):
                 print(f"FAIL: {f} differs from d4s_fixed.py's output; regenerate it"); sys.exit(1)
-    print("jtmonacogp_snd_noise.vh, _band.vh, _expl.vh match the generator")
+    print("monacogp_snd_noise.vh, _band.vh, _expl.vh match the generator")
     twin=X.D4Fixed(); bad=0; n=0
     sc=1.0/(1<<X.FV)
     rec={s:np.zeros(N_STEPS) for s in LEVELS+["out555","tri"]}

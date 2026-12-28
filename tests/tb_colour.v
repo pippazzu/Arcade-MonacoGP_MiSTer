@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Sheet C colour mixing. The RTL (jtmonacogp_colour.v) and the pin-wired
+// Sheet C colour mixing. The RTL (monacogp_colour.v) and the pin-wired
 // reference (tests/sheet_c_reference.v) see the same random lines; the
 // colour of both halves of every pixel (7M high, then low), IC2's code and
 // the brightness line are compared. 7M rises at the start of a pixel and
@@ -46,7 +46,7 @@ module tb_colour #(parameter integer PIXELS = 400000, parameter [31:0] SEED = 32
     wire pro = PRO != 0;
 
     wire [3:0] grb_hi, grb_lo, code_hi, code_lo, red, green, blue;
-    jtmonacogp_colour dut(.clk(m7),.rst(1'b0),.cen7(1'b1),
+    monacogp_colour dut(.clk(m7),.rst(1'b0),.cen7(1'b1),
         .area(area),.other_body_n(other_body_n),.other_tiar_n(other_tiar_n),.other_car_n(other_car_n),
         .road_n(road_n),.road(road),.tg_g_n(tg_g_n),.tg_bl_n(tg_bl_n),.house_st_n(house_st_n),.grass_area_n(grass_area_n),
         .grass_w_n(grass_w_n),.house_n(house_n),.tunnel_ap(tunnel_ap),.bridge_ap(bridge_ap),
@@ -63,7 +63,7 @@ module tb_colour #(parameter integer PIXELS = 400000, parameter [31:0] SEED = 32
         .grb_hi(grb_hi),.grb_lo(grb_lo),.code_hi(code_hi),.code_lo(code_lo),.red(red),.green(green),.blue(blue));
     // The original sheet (pro = 0), for what lies under /+200
     wire [3:0] o_grb_hi, o_grb_lo, o_code_hi, o_code_lo;
-    jtmonacogp_colour dut0(.clk(m7),.rst(1'b0),.cen7(1'b1),
+    monacogp_colour dut0(.clk(m7),.rst(1'b0),.cen7(1'b1),
         .area(area),.other_body_n(other_body_n),.other_tiar_n(other_tiar_n),.other_car_n(other_car_n),
         .road_n(road_n),.road(road),.tg_g_n(tg_g_n),.tg_bl_n(tg_bl_n),.house_st_n(house_st_n),.grass_area_n(grass_area_n),
         .grass_w_n(grass_w_n),.house_n(house_n),.tunnel_ap(tunnel_ap),.bridge_ap(bridge_ap),

@@ -16,7 +16,7 @@ module tb_player #(parameter integer PRO = 0);
     reg clk=0, rst=1;
     always #10.416666667 clk=~clk;                   // 48 MHz
 
-    // PROM storage as used in the core, loaded the way JTFRAME downloads it.
+    // PROM storage as used in the core, loaded the way MiSTer downloads it.
     reg rom=0, wr=0;
     reg [25:0] wa=0;
     reg [7:0] wd=0;
@@ -26,15 +26,15 @@ module tb_player #(parameter integer PRO = 0);
     wire [159:0] prom_q;
     wire loaded, load_error;
     wire [13:0] bytes_loaded;
-    jtmonacogp_proms u_proms(.clk(clk),.addr(prom_addr),.q(prom_q),
+    monacogp_proms u_proms(.clk(clk),.addr(prom_addr),.q(prom_q),
         .ioctl_rom(rom),.ioctl_wr(wr),.ioctl_addr(wa),.ioctl_dout(wd),
         .loaded(loaded),.load_error(load_error),.bytes_loaded(bytes_loaded));
 
     wire pcen, p2cen;
     wire [8:0] h,v,x,y,hp,vp;
     wire hb,vb,hs,vs;
-    jtmonacogp_cen u_cen(.clk(clk),.cen14(p2cen),.cen7(pcen));
-    jtmonacogp_timing u_timing(.clk(clk),.rst(rst),.pxl_cen(pcen),.h(h),.v(v),
+    monacogp_x1_cen u_cen(.clk(clk),.cen14(p2cen),.cen7(pcen));
+    monacogp_timing u_timing(.clk(clk),.rst(rst),.pxl_cen(pcen),.h(h),.v(v),
         .hblank(hb),.vblank(vb),.hs(hs),.vs(vs),.x(x),.y(y),.hpos(hp),.vpos(vp));
 
     reg next_n=1, prev_n=1;
@@ -42,7 +42,7 @@ module tb_player #(parameter integer PRO = 0);
     wire [4:0] frame;
     wire t_plh, t_plv, t_coin_n, t_explo, t_explo_n, t_acc1_n, t_home_n;
     wire t_extend_n, t_gravel_n, t_slide_n, t_vs4, t_vs8, t_vs16, t_vs32, t_51_3;
-    jtmonacogp_ptest u_ptest(.clk(clk),.rst(rst),.pxl_cen(pcen),.h(h),.v(v),.vs(vs),
+    monacogp_ptest u_ptest(.clk(clk),.rst(rst),.pxl_cen(pcen),.h(h),.v(v),.vs(vs),
         .next_n(next_n),.prev_n(prev_n),.state(state),.frame(frame),
         .pl_h_st(t_plh),.pl_v_st(t_plv),.coin_in_n(t_coin_n),.explo_st(t_explo),
         .explo_st_n(t_explo_n),.acc1_n(t_acc1_n),.home_pos_n(t_home_n),
@@ -71,7 +71,7 @@ module tb_player #(parameter integer PRO = 0);
     wire [7:0] d_hc, d_vc, d_bus;
     wire [3:0] d_en, d_38;
     wire [1:0] d_mux;
-    jtmonacogp_player dut(.clk(clk),.rst(rst),.pxl_cen(pcen),.hs(hs),
+    monacogp_player dut(.clk(clk),.rst(rst),.pxl_cen(pcen),.hs(hs),
         .pl_h_st(t_plh),.pl_v_st(t_plv),.explo_st(s_explo),.explo_st_n(s_explo_n),
         .acc1_n(s_acc1_n),.home_pos_n(s_home_n),.coin_in_n(t_coin_n),
         .extend_n(s_extend_n),.gravel_n(s_gravel_n),.slide_n(s_slide_n),

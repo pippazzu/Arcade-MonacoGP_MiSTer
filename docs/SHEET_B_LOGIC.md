@@ -1,6 +1,6 @@
-# Sheet B logic (jtmonacogp_motion)
+# Sheet B logic (monacogp_motion)
 
-`cores/monacogp/hdl/jtmonacogp_motion.v` implements every gate, latch,
+`cores/monacogp/hdl/monacogp_motion.v` implements every gate, latch,
 counter and the text PROM path of sheet B (96578-P, manual 420-0358, PDF
 page 29) from the pin tables in [trace/SHEET_B_TRACE.md](trace/SHEET_B_TRACE.md).
 Since 29 October it is in the core, with sheet D, behind the development
@@ -8,7 +8,7 @@ Since 29 October it is in the core, with sheet D, behind the development
 "In the core"). Its
 outputs go to sheets D (MH, M1V, M2V and their load nets), M (V-(1) to
 V-(5), MH0–MH4) and C (the two text outputs), none of which is built.
-PR-133 is bank 8 of `jtmonacogp_proms.v` (offset 4096).
+PR-133 is bank 8 of `monacogp_proms.v` (offset 4096).
 
 ## What the sheet does
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Sheet H other cars, frame counter and divider. The RTL (jtmonacogp_cars.v)
+// Sheet H other cars, frame counter and divider. The RTL (monacogp_cars.v)
 // and the pin-wired reference (tests/sheet_h_reference.v) see the same
 // stimulus on the real sheet E raster.
 //
@@ -31,7 +31,7 @@ module tb_cars #(parameter integer FAST = 1, FRAMES = 40, PIC0 = 30, NPIC = 3,
     localparam integer N1 = px123(1.0e8), N2 = px123(2.2e8);
 
     // PR-38, PR-39, PR-132 as stored in the core (banks 17, 18 and 7 of
-    // jtmonacogp_proms.v), written the way JTFRAME downloads the image.
+    // monacogp_proms.v), written the way MiSTer downloads the image.
     reg wr=0;
     reg [25:0] wa=0;
     reg [7:0] wd=0;
@@ -40,15 +40,15 @@ module tb_cars #(parameter integer FAST = 1, FRAMES = 40, PIC0 = 30, NPIC = 3,
     wire [4:0] a38, a39;
     wire [8:0] a132;
     wire [7:0] q38, q39, q132;
-    jtmonacogp_prom #(.AW(5),.BASE(8704)) u_pr38(.clk(clk),.addr(a38),.q(q38),.wr(wr),.wr_addr(wa),.wr_data(wd));
-    jtmonacogp_prom #(.AW(5),.BASE(8736)) u_pr39(.clk(clk),.addr(a39),.q(q39),.wr(wr),.wr_addr(wa),.wr_data(wd));
-    jtmonacogp_prom #(.BASE(3584)) u_pr132(.clk(clk),.addr(a132),.q(q132),.wr(wr),.wr_addr(wa),.wr_data(wd));
+    monacogp_prom #(.AW(5),.BASE(8704)) u_pr38(.clk(clk),.addr(a38),.q(q38),.wr(wr),.wr_addr(wa),.wr_data(wd));
+    monacogp_prom #(.AW(5),.BASE(8736)) u_pr39(.clk(clk),.addr(a39),.q(q39),.wr(wr),.wr_addr(wa),.wr_data(wd));
+    monacogp_prom #(.BASE(3584)) u_pr132(.clk(clk),.addr(a132),.q(q132),.wr(wr),.wr_addr(wa),.wr_data(wd));
 
     wire pcen, p2cen;
     wire [8:0] h,v,x,y,hp,vp;
     wire hb,vb,hs,vs;
-    jtmonacogp_cen u_cen(.clk(clk),.cen14(p2cen),.cen7(pcen));
-    jtmonacogp_timing u_timing(.clk(clk),.rst(rst),.pxl_cen(pcen),.h(h),.v(v),
+    monacogp_x1_cen u_cen(.clk(clk),.cen14(p2cen),.cen7(pcen));
+    monacogp_timing u_timing(.clk(clk),.rst(rst),.pxl_cen(pcen),.h(h),.v(v),
         .hblank(hb),.vblank(vb),.hs(hs),.vs(vs),.x(x),.y(y),.hpos(hp),.vpos(vp));
     wire cs_n = ~(&v[7:0] & v[8]);
 
@@ -61,7 +61,7 @@ module tb_cars #(parameter integer FAST = 1, FRAMES = 40, PIC0 = 30, NPIC = 3,
     wire [3:0] d_sp;
     wire [5:1] d_area;
     wire [68:0] d_dbg;
-    jtmonacogp_cars #(.OS1A_PIXELS(N1),.OS1B_PIXELS(N1),.OS2A_PIXELS(N2),.OS2B_PIXELS(N2)) dut(
+    monacogp_cars #(.OS1A_PIXELS(N1),.OS1B_PIXELS(N1),.OS2A_PIXELS(N2),.OS2B_PIXELS(N2)) dut(
         .clk(clk),.rst(rst),.pxl_cen(pcen),
         .h6_n(~h[6]),.h8_n(~h[8]),.hs_n(~hs),.vs_n(~vs),.v8_n(~v[8]),.vca_v8_n(cs_n),
         .l1_side_n(l1),.l2_side_n(l2),.r1_side_n(r1),.r2_side_n(r2),.rl_side_n(rl),

@@ -1,11 +1,11 @@
-# Sheet F logic (jtmonacogp_control)
+# Sheet F logic (monacogp_control)
 
-`cores/monacogp/hdl/jtmonacogp_control.v` implements every gate, latch,
+`cores/monacogp/hdl/monacogp_control.v` implements every gate, latch,
 counter and one-shot of sheet F (96577-P, manual 420-0358, PDF page 26) from
 the pin tables in [trace/SHEET_F_TRACE.md](trace/SHEET_F_TRACE.md). It is a
 standalone module: it is **not instantiated in the core yet**, because the
 sheets that drive most of its inputs (A, D, H, M and the rest of G) are not
-built. Integration replaces the matching outputs of `jtmonacogp_ptest.v`
+built. Integration replaces the matching outputs of `monacogp_ptest.v`
 (PL-H-ST, PL-V-ST, /HOME POS., EXPLO. ST., /ACC1 and the others listed in
 the sheet G trace).
 
@@ -163,7 +163,7 @@ ignored and every output is as above.
 - The score divider's clear is /GAME on both boards: no change there.
 
 Ports: `pro`, `bonus_point_n` in, captured with the other inputs. In
-`jtmonacogp_game.v` they are tied inactive (`pro` = 0, `bonus_point_n` = 1)
+`monacogp_game.v` they are tied inactive (`pro` = 0, `bonus_point_n` = 1)
 until sheet N is connected (#36).
 
 `tests/sheet_f_reference.v` has the gate (instances `pro_ic8`, a 7408

@@ -496,7 +496,7 @@ Confirmed on the scan:
   V…Y → group 4), straight across to K, and the K groups lead to the LED
   columns right to left. Group 1 is therefore the **×1** column and
   group 4 the **×1000** column, as this trace says. Sheet I's RTL
-  (`jtmonacogp_score.v`) independently takes P-1 as the units digit.
+  (`monacogp_score.v`) independently takes P-1 as the units digit.
 - H connector: dots H2/HB/H3/HC/H4/HD/H5 on group-1 segments a…g; H.A
   from TR7's collector, H.1 from TR8's.
 

@@ -1,12 +1,12 @@
-# Pro sheet N logic (jtmonacogp_bonus)
+# Pro sheet N logic (monacogp_bonus)
 
-`cores/monacogp/hdl/jtmonacogp_bonus.v` implements every gate, flip-flop,
+`cores/monacogp/hdl/monacogp_bonus.v` implements every gate, flip-flop,
 counter and one-shot of Pro Monaco GP sheet N, the bonus circuit (manual
 420-0525, PDF page 12, board 96822-P D-5/5). It follows the second-pass pin
 tables and wire ledger in [trace/SHEET_N_TRACE.md](trace/SHEET_N_TRACE.md).
 What N's inputs mean on the Pro board is in
 [trace/BONUS_INPUTS_TRACE.md](trace/BONUS_INPUTS_TRACE.md) (issue #36).
-The module only has to match the drawing; `jtmonacogp_game.v` connects it
+The module only has to match the drawing; `monacogp_game.v` connects it
 with `PRO = 1` (see "Pro board" below, issue #71).
 
 ## What the sheet does
@@ -199,14 +199,14 @@ above.
 
 ## Pro board: sheet N in the game (issue #71)
 
-`jtmonacogp_game.v` has a parameter `PRO` (default 0) and a wire `pro`. With
+`monacogp_game.v` has a parameter `PRO` (default 0) and a wire `pro`. With
 `PRO = 1` sheet N runs inside the connected sheets, and sheets A, F and G
 use their Pro gates. A parameter for now: the MRA and the mode selection
 are separate work.
 
-| N input | From | In `jtmonacogp_game.v` |
+| N input | From | In `monacogp_game.v` |
 |---|---|---|
-| PLAYER ST | G: Pro IC31 = AND(HWIN, HC4), `jtmonacogp_player` `player_st` (low with `pro` = 0) | `g_player_st`, held one pixel (`g_player_st_l`) |
+| PLAYER ST | G: Pro IC31 = AND(HWIN, HC4), `monacogp_player` `player_st` (low with `pro` = 0) | `g_player_st`, held one pixel (`g_player_st_l`) |
 | /SCORE ST | G: IC19 /Q (Pro IC121) | `score_st_n` |
 | /OTHER CAR | H: pad B15 net | `h_other_car_n` |
 | PR-38-7, PR-38-9 | H: PR-38 D6, D7 | `prom_q[17*8+6]`, `prom_q[17*8+7]` |
@@ -222,7 +222,7 @@ are separate work.
 | /BONUS CP | A (pad A28 NAND) | `n_bonus_cp_n` |
 | BONUS CP | M, pad CE (+200) | `n_bonus_cp` |
 | BONUS A–D | I, pads M1–M4 | `n_bonus` ({D, C, B, A}); on I they address only the lamp PROMs PR-01/PR-02, which have no dump and no model, so nothing takes them yet |
-| /GAME END | I, pad M5 (HP) | `n_game_end_n` → `jtmonacogp_rank.v` `game_end_n`: the sequencer's MR (72.6) and 65's /A (T.R.S to K) |
+| /GAME END | I, pad M5 (HP) | `n_game_end_n` → `monacogp_rank.v` `game_end_n`: the sequencer's MR (72.6) and 65's /A (T.R.S to K) |
 
 Timing. N captures at edge 3, as sheets A and F do. PLAYER ST is sheet G's
 net for the current pixel, so it is held one pixel, as PLAYER is for F, to

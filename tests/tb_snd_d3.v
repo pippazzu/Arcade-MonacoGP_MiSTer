@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Sound sheet D-3 (jtmonacogp_snd_d3.v) through the scenario of the SPICE
+// Sound sheet D-3 (monacogp_snd_d3.v) through the scenario of the SPICE
 // reference (tests/sound/d3_reference.py, "full"): power-on with every
 // capacitor at 0 V, then the S-ACCE code, SHIFT A and MY CAR SOUND ON
 // switched at the times below, 3 s in all. The model step is issued as soon
@@ -16,7 +16,7 @@ module tb_snd_d3 #(parameter integer STEPS = 1440000);
     reg  [3:0] acc = 4'b0111;
     reg        shift_a = 0, sound_on = 1;
     wire signed [35:0] i_mix, lag, cv, o1, o2, o3, c1, c2, c3, con, mcin, mco;
-    jtmonacogp_snd_d3 dut(.clk(clk),.rst(rst),.tick(tick),.acc(acc),.shift_a(shift_a),
+    monacogp_snd_d3 dut(.clk(clk),.rst(rst),.tick(tick),.acc(acc),.shift_a(shift_a),
         .sound_on(sound_on),.i_mix(i_mix),.v_lag(lag),.v_cv(cv),.v_o1(o1),.v_o2(o2),
         .v_o3(o3),.v_c1(c1),.v_c2(c2),.v_c3(c3),.v_con(con),.v_mcin(mcin),.v_mco(mco));
 

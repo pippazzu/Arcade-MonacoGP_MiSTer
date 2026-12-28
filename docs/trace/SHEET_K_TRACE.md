@@ -189,5 +189,5 @@ Confirmed on the scan:
 
 Interface check with the other traces: sheet I sends 1ST…5TH (10A, 74259
 Q0–Q4) and LATCH CL. to circled K, and its P-bus order (P-1 = units,
-`jtmonacogp_score.v`) agrees with sheet J's column map, so D-1x here is the
+`monacogp_score.v`) agrees with sheet J's column map, so D-1x here is the
 units digit and D-4x the thousands digit.

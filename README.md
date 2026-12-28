@@ -8,20 +8,22 @@ No known dump of Pro Monaco GP's three extra PROMs exists. They are simple enoug
 
 ## Settings
 
-- **Display:** the game uses external LEDs for scorekeeping and time: this core reproduces them via an overlay, along with a gear indicator. On Pro Monaco GP, the overtaken-cars and bonus lamps are shown as two small bars under the score. They can be hidden in the Display menu. Hold Y to display the full LED panel.
+- **Display:** the game uses external LEDs for scorekeeping and time: this core reproduces them via an overlay, along with a gear indicator. On Pro Monaco GP, the overtaken-cars and bonus lamps are shown as two small bars under the score. They can be hidden in the Display menu. Hold Y to display the full LED panel; on Pro Monaco GP it also has the overtaken-cars and bonus lamps and the SUPER RACER score.
 - **Back speaker:** as featured in the sit-down cabinet, selecting "Right channel" plays back siren and passing car sound effects when behind the player.
-- **Passing car R109:** the resistor that sets how much passing car 1's sound is modulated (sound sheet D-6). Default setting is .33K, as per schematic specifications; 3.3K sounds closer to real board recordings.
-- **Sensitivity:** recommended low for dial controls (preferred control method), high or highest for analog stick, high for digital controls.
+- **Passing car R109:** the resistor that sets how much passing car 1's sound is modulated (sound sheet D-6). Default setting is 3.3K, which sounds closer to real board recordings; .33K is the value drawn on the schematic.
+- **Wheel speed:** recommended -2 for dial controls (preferred control method), Normal or +2 for analog stick, Normal for digital controls.
 
 ## Controls
 
-- **Acceleration:** analog acceleration is enabled via right analog stick, or R trigger if you use a compatible MiSTer main unstable. Real boards only have four possible accelerator steps, including 0.
-- **Steering:** analog steering via left analog stick.
+- **Acceleration:** analog acceleration is enabled via right analog stick, or R trigger if you use a compatible MiSTer main unstable. Real boards only have four possible accelerator steps, including 0. The Accelerate button is ignored while the stick or trigger is in use.
+- **Steering:** dial, mouse, d-pad, or analog steering via left analog stick (four speeds).
 - **Gear:** a lever on the real board, a toggle (B button) in this core.
 
 ## Not on the original board
 
 The score, time and gear overlays and the on-screen LED panel. Scores are also kept between sessions: use Save settings in the OSD to write them. The original board has no score saving feature. Original Monaco GP's first-boot scrolling remains under investigation; saved scores have been ruled out as the cause. Pro's separate attract circuit is implemented.
+
+Pro Monaco GP's SUPER RACER score is the best game above 9999 points since power-on. As drawn on the schematic, such a game is not added to the five high scores, and the SUPER RACER score is not saved. The cabinet shows its last four digits and a 10000-point lamp; the panel shows all five digits.
 
 
 
@@ -44,6 +46,6 @@ The score, time and gear overlays and the on-screen LED panel. Scores are also k
 
 Andrea Bogazzi: general supervision, highscore saving, flipscreen framebuffer and contribution to the initial schematic tracing.
 
-Uses the JT Framework by Jose Tejada (Jotego), not an official JT Core. This core is licensed under GPLv3.
+Uses MiSTer-devel's Template_MiSTer framework, and the spinner module of its MCR cores. This core is licensed under GPLv3.
 
 Vibecoded.

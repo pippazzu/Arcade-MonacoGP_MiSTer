@@ -12,7 +12,7 @@ Source PNG SHA-256: `f49fd4a73ffeada946d68be33a23b47706dbd28470c57c8319aa791e264
 
 The tables further down are spread over five continuations and the 22
 October review. This section gathers the result in one place. It is the
-netlist that `cores/monacogp/hdl/jtmonacogp_scenery.v` and
+netlist that `cores/monacogp/hdl/monacogp_scenery.v` and
 `tests/sheet_d_reference.v` implement ([SHEET_D_LOGIC.md](../SHEET_D_LOGIC.md)).
 
 ### How it was made

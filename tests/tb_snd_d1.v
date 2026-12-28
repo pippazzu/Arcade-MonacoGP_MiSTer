@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// The D-1 slip-zone sound (jtmonacogp_snd_d1.v) at 48 MHz, one model step
+// The D-1 slip-zone sound (monacogp_snd_d1.v) at 48 MHz, one model step
 // every 100 clocks, through the 3 s scenario of the SPICE reference
 // (tests/sound/d1_reference.py). The inputs come from OUT/d1_stim.txt,
 // written by tests/sound/d1_verilog_check.py: the number of steps, then one
 // 'noise slip_n' line a step (the S2688's bit, pad J). The noise bit is
-// set on the step's first clock, as jtmonacogp_snd_noise sets `nbit`.
+// set on the step's first clock, as monacogp_snd_noise sets `nbit`.
 // The module must finish within 90 clocks of the step's start, leaving the
 // mixer its 10. One line per step to OUT/snd_d1_steps.txt;
 // tests/sound/d1_verilog_check.py compares every line with the fixed-point
@@ -19,7 +19,7 @@ module tb_snd_d1;
     reg        noise = 0, slip_n = 1, noise_nx = 0;
     wire signed [35:0] i_mix, v_c63, v_o8, v_na, v_o1, v_o7, v_sw;
     wire        done;
-    jtmonacogp_snd_d1 uut(
+    monacogp_snd_d1 uut(
         .clk(clk),.rst(rst),.start(tick),.noise(noise),.slip_n(slip_n),
         .i_mix(i_mix),.done(done),
         .v_c63(v_c63),.v_o8(v_o8),.v_na(v_na),.v_o1(v_o1),.v_o7(v_o7),.v_sw(v_sw));

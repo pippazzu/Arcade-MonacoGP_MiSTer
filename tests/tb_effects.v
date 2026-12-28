@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Sheet G headlight, explosion and splash paths. The RTL
-// (jtmonacogp_effects.v) and the pin-wired reference
+// (monacogp_effects.v) and the pin-wired reference
 // (tests/sheet_g_effects_reference.v) see the same counters and inputs; their
 // five outputs and the internal EQ, W and splash-window nets are compared at
 // every pixel enable, once the latches have been set from both power-up
 // states (after the first frame).
-// The counters follow jtmonacogp_player's model: HC counts 7 MHz pixels after
+// The counters follow monacogp_player's model: HC counts 7 MHz pixels after
 // PL-H-ST and stops at 0xA0, VC counts ends of HS after PL-V-ST and stops at
 // 0x80, both stepping one host clock after the pixel enable; PL-H-ST and
 // PL-V-ST move to random positions each frame. HWIN and VWIN are the player
@@ -20,7 +20,7 @@ module tb_effects #(parameter integer FRAMES = 40, parameter [31:0] SEED = 32'h4
     reg clk = 0, rst = 1;
     always #10.416666667 clk = ~clk;                 // 48 MHz
     wire pcen, p2cen;
-    jtmonacogp_cen u_cen(.clk(clk),.cen14(p2cen),.cen7(pcen));
+    monacogp_x1_cen u_cen(.clk(clk),.cen14(p2cen),.cen7(pcen));
 
     // PROM image
     reg [7:0] image[0:8799];
@@ -56,7 +56,7 @@ module tb_effects #(parameter integer FRAMES = 40, parameter [31:0] SEED = 32'h4
         q131 <= image[3072 + a131];
     end
     wire light_n, explo_r_n, explo_y_n, explo_area_n, splay_n, eq, w, swin;
-    jtmonacogp_effects dut(.clk(clk),.rst(rst),.pxl_cen(pcen),.hc(hc),.vc(vc),.hwin(hwin),.vwin(vwin),
+    monacogp_effects dut(.clk(clk),.rst(rst),.pxl_cen(pcen),.hc(hc),.vc(vc),.hwin(hwin),.vwin(vwin),
         .ic66_3(ic66_3),.acc1_n(acc1_n),.tunnel_n(tunnel_n),.explo_st(explo_st),.explo_st_n(explo_st_n),
         .explo_sel(explo_sel),.splay_a_n(splay_a_n),.splay_b(splay_b),
         .pr125_addr(a125),.pr126_addr(a126),.pr131_addr(a131),.pr125_q(q125),.pr126_q(q126),.pr131_q(q131),

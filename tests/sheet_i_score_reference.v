@@ -27,7 +27,7 @@ module iref_or2(input a, b, output y);    assign #2 y = `ITTL(a)|`ITTL(b);    en
 module iref_inv(input a, output y);       assign #2 y = ~`ITTL(a);            endmodule
 // 2E-1 section, open collector with the receiving board's pull-up: taken as
 // a non-inverting buffer (plain triangle; the "16" printed above is not
-// followed, see jtmonacogp_score.v).
+// followed, see monacogp_score.v).
 module iref_oc_buf(input a, output y);    assign #2 y = `ITTL(a) ? 1'b1 : 1'b0; endmodule
 // 74279 latch with one /S input: /S low drives Q high, else /R low drives it low.
 module iref_279_1(input s_n, r_n, output reg q=0);

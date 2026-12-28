@@ -165,13 +165,13 @@ The model does not reproduce delays within the pixel: the 74393 ripple, PROM acc
 
 ## Implementation
 
-- `cores/monacogp/hdl/jtmonacogp_player.v` holds the circuit above, in a settled-state model. Host clocks are counted from the `pxl_cen` edge:
+- `cores/monacogp/hdl/monacogp_player.v` holds the circuit above, in a settled-state model. Host clocks are counted from the `pxl_cen` edge:
   - Counters step one host clock after `pxl_cen`, on edges detected against their inputs at the end of the previous pixel.
   - The PROM data follow one host clock later (block-RAM latency).
   - From the third host clock until the next `pxl_cen`, every net has settled. The monostables compare their A, B and /CLR inputs at each of these clocks with the values at the previous one. Their periods count down once per pixel.
   - So an edge caused by a monostable's own output within a pixel is still seen, one host clock later. Two such loops exist: IC19 Q -> IC51 -> /ACC1.ST -> IC119 /CLR, and IC119 Q -> PROM enables -> body pixel -> IC68 -> B.
   - When a 74123's A and B inputs change at the same pixel boundary, A is applied first, then B, then /CLR.
-- `jtmonacogp_ptest.v` is **test stimulus, not original circuitry**. It provides:
+- `monacogp_ptest.v` is **test stimulus, not original circuitry**. It provides:
   - Fixed PL-H-ST and PL-V-ST positions.
   - A VS-driven frame counter for the Vs/n taps, standing in for sheet H IC79/IC78: Vs/4 = bit 1 ... Vs/32 = bit 4, counting at the end of VS.
   - /COIN IN low.
@@ -180,7 +180,7 @@ The model does not reproduce delays within the pixel: the 74393 ripple, PROM acc
     - **Slide:** a /SLIDE patch at x = 166..171, y = 116..121 across the car body.
     - **Accident:** /ACC1 low.
     - **Explosion:** EXPLO.ST high.
-- `jtmonacogp_pview.v` shows the outputs in **false colours** with captions. Sheet C, which gives them their real colours, is not traced.
+- `monacogp_pview.v` shows the outputs in **false colours** with captions. Sheet C, which gives them their real colours, is not traced.
 - The OSD option *Display* selects Player car test (the default), PROM bits or Timing grid.
 
 ## Checks
@@ -191,7 +191,6 @@ The model does not reproduce delays within the pixel: the 74393 ripple, PROM acc
 | `tests/tb_player.v` + `tests/sheet_g_reference.v` | Every settled pixel of 22 internal and output nets and buses (50 signal bits), RTL against a reference wired by IC and pin number from the tables above. The reference uses data-sheet chip functions, ripple counters, three-state PROMs and real-time 74123 timing. | RTL implementation (not the transcription) |
 | `tb_player.v` geometry and function-table cases | Window position on every pixel; 74123/74279 cases (A falling with B high, /CLR low, clear held, /CLR rising) | RTL |
 | `scripts/player_raster_check.py` | Each dumped pixel vs. the PROM bytes; PROM choice per state; slide start at the first body/slick overlap; slide end 0.1336 s after the last; Vs/4 changes only tyre pixels; accident images turn monotonically in about 45° steps (swapping Vs/8 and Vs/16 would not) | RTL, reference |
-| `tests/tb_game.v` | The JTFRAME-level player view: PR127 car pixels at the predicted window, in the documented false colours | |
 
 The reference shares the transcription with the RTL. Agreement can expose implementation errors, but it cannot prove the reading of a wire. The artwork checks are the evidence that bears on the reading itself.
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Check the D-3 Verilog run (tests/tb_snd_d3.v) three ways:
-  1. jtmonacogp_snd_d3.vh is what d3_fixed.py generates now;
+  1. monacogp_snd_d3.vh is what d3_fixed.py generates now;
   2. every step equals the fixed-point twin (d3_fixed.py), bit for bit, fed
      with the inputs the testbench recorded;
   3. its waveforms, measured as d3_check.py does, are within the tolerances
@@ -23,10 +23,10 @@ def main():
     out=Path(sys.argv[1])
     with tempfile.TemporaryDirectory() as td:
         vh=Path(td)/"d3.vh"; F.write_vh(vh)
-        if not filecmp.cmp(vh,ROOT/"cores/monacogp/hdl/jtmonacogp_snd_d3.vh",shallow=False):
-            print("FAIL: jtmonacogp_snd_d3.vh differs from d3_fixed.py's output; regenerate it")
+        if not filecmp.cmp(vh,ROOT/"cores/monacogp/hdl/monacogp_snd_d3.vh",shallow=False):
+            print("FAIL: monacogp_snd_d3.vh differs from d3_fixed.py's output; regenerate it")
             sys.exit(1)
-    print("jtmonacogp_snd_d3.vh matches the generator")
+    print("monacogp_snd_d3.vh matches the generator")
     rows=np.loadtxt(out/"snd_d3_full.txt",dtype=np.int64)
     n=len(rows)
     b=F.D3Fixed(); bad=0

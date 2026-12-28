@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// The D-5 hi-score tune (jtmonacogp_snd_d5.v) at 48 MHz, one model step
+// The D-5 hi-score tune (monacogp_snd_d5.v) at 48 MHz, one model step
 // every 100 clocks, through the scenario of the SPICE reference
 // (tests/sound/d5_reference.py). Compiled with D5_REF, so that the module
-// reads the reference's settings (jtmonacogp_snd_d5_ref.vh, written by
+// reads the reference's settings (monacogp_snd_d5_ref.vh, written by
 // tests/sound/d5_fixed.py into the build directory). The PROM's 32 bytes
 // come from the PROM image (+ROM=proms.hex, bytes 8768..8799) through the
 // module's download port before reset ends. The inputs come from
@@ -27,7 +27,7 @@ module tb_snd_d5;
     wire [4:0] v_addr;
     wire [3:0] v_cnt;
     wire       v_q123, v_clk, alarm, done;
-    jtmonacogp_snd_d5 uut(
+    monacogp_snd_d5 uut(
         .clk(clk),.rst(rst),.start(tick),.hiscore_n(hiscore_n),.mute(mute),
         .prom_addr_d5(prom_a),.prom_data_d5(prom_q),
         .i_mix(i_mix),.alarm(alarm),.done(done),
@@ -36,7 +36,7 @@ module tb_snd_d5;
         .v_addr(v_addr),.v_cnt(v_cnt),.v_q123(v_q123),.v_clk(v_clk));
 
     reg [7:0] image [0:8799];
-    // prm40.ic21 behind the same one-clock read as jtframe_prom
+    // prm40.ic21 behind the same one-clock read as monacogp_prom
     always @(posedge clk) prom_q <= image[8768+prom_a];
     integer fd, fs, r, i, k = 0, steps = 0, latest = 0, d_at = -1, total;
     integer nh, nm;

@@ -13,7 +13,7 @@ module tb_proms;
     reg [7:0] expected[0:8799];
     reg [1023:0] path;
     integer n,k,base,ra;
-    jtmonacogp_proms dut(clk,addr,q,rom,wr,wa,wd,loaded,error,count);
+    monacogp_proms dut(clk,addr,q,rom,wr,wa,wd,loaded,error,count);
     task write_byte;
         input [25:0] a;
         input [7:0] d;

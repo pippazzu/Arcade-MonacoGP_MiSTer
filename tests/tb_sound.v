@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Sound board top (jtmonacogp_sound.v) at 48 MHz: 0.3 s of play-like inputs
+// Sound board top (monacogp_snd_board.v) at 48 MHz: 0.3 s of play-like inputs
 // (accelerate, shift, coin-in released, crash, off the road, the EXTEND
 // beep, other cars: /F-SOUND pulses of one microsecond once a frame, a
 // /RESCUE CP pulse of 20 ms, the slip zone from 0.15 to 0.27 s, a HI SCORE
@@ -40,7 +40,7 @@ module tb_sound;
     reg  [7:0] prom_q = 0;
     wire signed [15:0] snd, snd_b;
     wire sample, my_car_on, shift_a, mute, explo_t, skid_on, alarm;
-    jtmonacogp_sound dut(
+    monacogp_snd_board dut(
         .clk(clk),.rst(rst),.acce(acce),.s_acc1_n(s_acc1_n),.coin_in_n(coin_in_n),
         .game_n(game_n),.shift(shift),.nonroad_slip_n(nonroad_slip_n),.excp(excp),.explo_loud(1'b0),.r109(2'd0),
         .f_sound_n(f_sound_n),.rescue_cp_n(rescue_cp_n),.back_mix(back_mix),.slip_n(slip_n),
@@ -91,7 +91,7 @@ module tb_sound;
     reg r_s_acc1_n, r_coin_in_n, r_game_n, r_shift, r_nonroad, r_excp, r_resc, r_back, r_slip;
     reg r_hs, r_mpad;
     reg [7:0] image [0:8799];
-    // prm40.ic21 behind the same one-clock read as jtframe_prom
+    // prm40.ic21 behind the same one-clock read as monacogp_prom
     always @(posedge clk) prom_q <= image[8768+prom_a];
     reg [1023:0] romfile;
     integer i;

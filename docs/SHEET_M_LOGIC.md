@@ -1,12 +1,12 @@
-# Sheet M logic (jtmonacogp_rescue)
+# Sheet M logic (monacogp_rescue)
 
-`cores/monacogp/hdl/jtmonacogp_rescue.v` implements every gate, flip-flop,
+`cores/monacogp/hdl/monacogp_rescue.v` implements every gate, flip-flop,
 counter, one-shot and PROM path of sheet M (96578-P, manual 420-0358, PDF
 page 33). It follows the pin tables in
 [trace/SHEET_M_TRACE.md](trace/SHEET_M_TRACE.md). It is connected in the
 core with sheets A, B, D, F, G and H ([CONNECTED.md](CONNECTED.md)).
 - PR-138, PR-139, PR-140 and PR-141 are banks 13 to 16 of
-  `jtmonacogp_proms.v` (offsets 6656, 7168, 7680, 8192).
+  `monacogp_proms.v` (offsets 6656, 7168, 7680, 8192).
 
 ## What the sheet does
 
@@ -140,7 +140,7 @@ collector outputs have no pull-up drawn; a released output reads high at the
 reconstruction, `pro/reconstruction/plus200-glyph.txt` (6 November 2026,
 O1 = bit 0), not original PROM data. It is built into the core.
 
-Ports: `pro`, `bonus_cp` in, `plus200_n` out. In `jtmonacogp_game.v` sheet C
+Ports: `pro`, `bonus_cp` in, `plus200_n` out. In `monacogp_game.v` sheet C
 takes `plus200_n` (wire `m_plus200_n`), and `pro` and `bonus_cp` are tied
 inactive (0) until sheet N is connected (#71).
 
