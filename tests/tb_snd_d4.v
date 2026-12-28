@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// The D-4 sound sources (jtmonacogp_snd_noise.v and jtmonacogp_snd_expl.v)
+// The D-4 sound sources (monacogp_snd_noise.v and monacogp_snd_expl.v)
 // at 48 MHz, one model step every 100 clocks, through the 2 s scenario of
 // the SPICE reference (tests/sound/d4_reference.py: two crashes, off the
 // road, the EXTEND beep). The inputs come from OUT/d4_stim.txt, written by
@@ -22,12 +22,12 @@ module tb_snd_d4;
     wire        v_noise, v_q555, v_q61a, v_q61b;
     wire signed [35:0] v_tri, v_o63d, v_ctl, v_c89, v_expo, v_bpu, v_bpl, v_envu, v_envl;
     wire signed [35:0] v_conu, v_conl, v_mciu, v_mcil, v_mcou, v_mcol;
-    jtmonacogp_snd_noise u_noise(
+    monacogp_snd_noise u_noise(
         .clk(clk),.rst(rst),.tick(tick),.skid_on(skid),.excp(excp),
         .namp(namp),.namp_rdy(namp_rdy),.i_sk(i_sk),.done(n_done),.nbit(),
         .v_noise(v_noise),.v_tri(v_tri),.v_o63d(v_o63d),.v_ctl(v_ctl),.v_c89(v_c89),
         .v_q555(v_q555));
-    jtmonacogp_snd_expl u_expl(
+    monacogp_snd_expl u_expl(
         .clk(clk),.rst(rst),.go(namp_rdy),.t(t),.loud(1'b0),.namp(namp),
         .i401(i401),.done(e_done),
         .v_q61a(v_q61a),.v_q61b(v_q61b),.v_expo(v_expo),.v_bpu(v_bpu),.v_bpl(v_bpl),

@@ -215,7 +215,7 @@ PR-125 A7 and the headlight latch NAND) a dot leads left to C6 `470P` to
 ground. The original draws no capacitor on this net (`SHEET_G_TRACE.md`
 records only the redraw's C46, absent from the scan). Clear. For reuse:
 a filter on a combinational net. A settled-state model like
-`jtmonacogp_player.v` needs no change. It matters only in a model of
+`monacogp_player.v` needs no change. It matters only in a model of
 glitches.
 
 ### D3. PL-H-ST capacitor is select-on-test

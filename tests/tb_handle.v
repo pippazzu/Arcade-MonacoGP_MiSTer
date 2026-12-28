@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Handle board 96599-P. The RTL (jtmonacogp_handle.v) and the pin-wired
+// Handle board 96599-P. The RTL (monacogp_handle.v) and the pin-wired
 // reference (tests/handle_reference.v) see the same two sensor lines from a
 // virtual slotted disc that turns left and right at random speeds, stops
 // and reverses; HAN-L-CP, HAN-R-CP and the clear are compared one host
@@ -15,10 +15,10 @@ module tb_handle #(parameter integer PIXELS = 2000000, parameter [31:0] SEED = 3
     reg clk = 0, rst = 1;
     always #10.416666667 clk = ~clk;
     wire pcen, p2cen;
-    jtmonacogp_cen u_cen(.clk(clk),.cen14(p2cen),.cen7(pcen));
+    monacogp_x1_cen u_cen(.clk(clk),.cen14(p2cen),.cen7(pcen));
     reg a = 0, b = 0;
     wire l, r, c, rl, rr, rc;
-    jtmonacogp_handle dut(.clk(clk),.rst(rst),.pxl_cen(pcen),.a(a),.b(b),.han_l_cp(l),.han_r_cp(r),.clr_n(c));
+    monacogp_handle dut(.clk(clk),.rst(rst),.pxl_cen(pcen),.a(a),.b(b),.han_l_cp(l),.han_r_cp(r),.clr_n(c));
     handle_reference reff(.a(a),.b(b),.han_l_cp(rl),.han_r_cp(rr),.clr_n(rc));
 
     integer seed = SEED, n = 0, phase = 0, acc = 0, period = 1000, dir = 1, left = 0;

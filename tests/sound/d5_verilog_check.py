@@ -6,12 +6,12 @@ reference.
   d5_verilog_check.py stim OUTDIR [STEPS]   write the testbench's inputs
                                             (OUTDIR/d5_stim.txt) and the
                                             reference's include
-                                            (OUTDIR/d5ref/jtmonacogp_snd_d5_ref.vh)
+                                            (OUTDIR/d5ref/monacogp_snd_d5_ref.vh)
   d5_verilog_check.py check OUTDIR ROM [nospice]
                                             check tests/tb_snd_d5.v's run,
                                             whose PROM came from ROM
                                             (proms.hex):
-      1. jtmonacogp_snd_d5.vh is what d5_fixed.py generates now;
+      1. monacogp_snd_d5.vh is what d5_fixed.py generates now;
       2. every step of OUTDIR/snd_d5_steps.txt equals the fixed-point twin
          (d5_fixed.D5Fixed with the reference's settings and that PROM),
          bit for bit;
@@ -47,15 +47,15 @@ def stim(outdir,n=N_STEPS):
         f.write(f"{n}\n")
         for k in range(n): f.write(f"{R.hiscore_n(k)} 0\n")
     (out/"d5ref").mkdir(exist_ok=True)
-    X.write_vh(out/"d5ref"/"jtmonacogp_snd_d5_ref.vh",X.ref_build())
+    X.write_vh(out/"d5ref"/"monacogp_snd_d5_ref.vh",X.ref_build())
 
 def check(outdir,rom,spice=True):
     out=Path(outdir)
     with tempfile.TemporaryDirectory() as td:
-        X.write_vh(Path(td)/"jtmonacogp_snd_d5.vh")
-        if not filecmp.cmp(Path(td)/"jtmonacogp_snd_d5.vh",
-                           ROOT/"cores/monacogp/hdl/jtmonacogp_snd_d5.vh",shallow=False):
-            print("FAIL: jtmonacogp_snd_d5.vh differs from what d5_fixed.py generates")
+        X.write_vh(Path(td)/"monacogp_snd_d5.vh")
+        if not filecmp.cmp(Path(td)/"monacogp_snd_d5.vh",
+                           ROOT/"cores/monacogp/hdl/monacogp_snd_d5.vh",shallow=False):
+            print("FAIL: monacogp_snd_d5.vh differs from what d5_fixed.py generates")
             sys.exit(1)
     tw=X.D5Fixed(X.ref_build(),M.load_prom_hex(rom)); n=0; bad=0; rows=[]; latest=0
     for line in (out/"snd_d5_steps.txt").read_text().splitlines():

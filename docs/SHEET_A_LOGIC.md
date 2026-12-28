@@ -1,6 +1,6 @@
-# Sheet A logic (jtmonacogp_coin)
+# Sheet A logic (monacogp_coin)
 
-`cores/monacogp/hdl/jtmonacogp_coin.v` implements every gate, latch,
+`cores/monacogp/hdl/monacogp_coin.v` implements every gate, latch,
 flip-flop, counter, timer and one-shot of sheet A (96577-P, manual
 420-0358, PDF page 25). It follows the consolidated pin list in
 [trace/SHEET_A_TRACE.md](trace/SHEET_A_TRACE.md). It is a standalone module:
@@ -170,7 +170,7 @@ with `pro` = 0 the new inputs are ignored and every output is as above.
 
 Ports: `pro`, `bonus_sound`, `bonus_cp_n` in, `snd_coin_in_n` out. They are
 captured and registered with the other inputs and outputs (one pixel late).
-In `jtmonacogp_game.v` the sound board takes `snd_coin_in_n` instead of
+In `monacogp_game.v` the sound board takes `snd_coin_in_n` instead of
 /COIN IN, and the new inputs are tied inactive (`pro` = 0, `bonus_sound` =
 0, `bonus_cp_n` = 1) until sheet N is connected (#36).
 

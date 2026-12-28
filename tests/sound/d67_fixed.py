@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Fixed-point twin of the D-6/D-7 Verilog (jtmonacogp_snd_d7ctl.v,
-jtmonacogp_snd_d6bank.v, jtmonacogp_snd_d7car.v, jtmonacogp_snd_d67.v) and
-the generator of their constants and tables (jtmonacogp_snd_d67.vh).
+"""Fixed-point twin of the D-6/D-7 Verilog (monacogp_snd_d7ctl.v,
+monacogp_snd_d6bank.v, monacogp_snd_d7car.v, monacogp_snd_d67.v) and
+the generator of their constants and tables (monacogp_snd_d67.vh).
 
 The arithmetic is the Verilog's, operation for operation, with the D-3
 twin's conventions (d3_fixed.py): signals 2^28 per volt in 36 bits,
@@ -12,7 +12,7 @@ neighbouring entries and interpolated. Currents are carried as volts across
 a stated resistance. The floating-point model (d67_model.py) supplies every
 value; this file only quantizes it.
 
-  d67_fixed.py vh DIR      write jtmonacogp_snd_d67.vh into DIR
+  d67_fixed.py vh DIR      write monacogp_snd_d67.vh into DIR
   d67_fixed.py check [S [R]] compare with the floating-point model (scenario
                            of d67_reference.py, S seconds, default 3;
                            R: the R109 option, d67_model.R109_OPTIONS)
@@ -391,6 +391,6 @@ def check(seconds=3.0,r109=0):
     print("triggers (car, step): float",trig["a"]); print("                     fixed",trig["b"])
 
 if __name__=="__main__":
-    if sys.argv[1]=="vh": write_vh(Path(sys.argv[2])/"jtmonacogp_snd_d67.vh")
+    if sys.argv[1]=="vh": write_vh(Path(sys.argv[2])/"monacogp_snd_d67.vh")
     elif sys.argv[1]=="check": check(float(sys.argv[2]) if len(sys.argv)>2 else 3.0,
                                        int(sys.argv[3]) if len(sys.argv)>3 else 0)

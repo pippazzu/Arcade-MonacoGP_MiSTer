@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// jtmonacogp_flip on the real sheet E raster. The input is a pattern that
+// monacogp_flip on the real sheet E raster. The input is a pattern that
 // changes every frame. With flip high, every visible pixel shown in frame k
 // must be the input of frame k-1 at the opposite position (359-x, 239-y);
 // outside the visible area the output is black. With flip low the output is
@@ -16,7 +16,7 @@ module tb_flip;
     always @(posedge clk) cen_cnt <= cen_cnt == 5 ? 3'd0 : cen_cnt + 3'd1;
     assign pcen = cen_cnt == 0;
     assign p2cen = cen_cnt == 0 || cen_cnt == 3;
-    jtmonacogp_timing u_timing(.clk(clk),.rst(rst),.pxl_cen(pcen),.h(h),.v(v),
+    monacogp_timing u_timing(.clk(clk),.rst(rst),.pxl_cen(pcen),.h(h),.v(v),
         .hblank(hb),.vblank(vb),.hs(hs),.vs(vs),.x(x),.y(y),.hpos(hp),.vpos(vp));
     integer frame = 0, checked = 0, passed = 0;
     // A pattern that depends on the position and the frame
@@ -26,15 +26,13 @@ module tb_flip;
     wire [14:0] ram_wa, ram_ra;
     wire [47:0] ram_d, ram_q;
     wire  [1:0] ram_we;
-    jtmonacogp_flip dut(.clk(clk),.rst(rst),.pxl_cen(pcen),.flip(flip),.active(active),
+    monacogp_flip dut(.clk(clk),.rst(rst),.pxl_cen(pcen),.flip(flip),.active(active),
         .x(x),.y(y),.vb(vb),.rgb_in(pat),.rgb_out(out),
         .ram_wr_addr(ram_wa),.ram_rd_addr(ram_ra),.ram_data(ram_d),.ram_we(ram_we),.ram_q(ram_q));
-    // The three buffers as mem.yaml makes them
+    // The three buffers as the core makes them (mister/rtl/monacogp_mem.v)
     genvar b;
     generate for (b = 0; b < 3; b = b + 1) begin : g_buf
-        jtframe_dual_ram16 #(.AW(15),.LATCH0_IN(0),.LATCH0_OUT(0),.LATCH1_IN(0),.LATCH1_OUT(0),.ENDIAN(0)) u_ram(
-            .clk0(clk),.addr0(ram_wa),.data0(ram_d[b*16+:16]),.we0(ram_we),.q0(),
-            .clk1(clk),.data1(16'd0),.addr1(ram_ra),.we1(2'd0),.q1(ram_q[b*16+:16]));
+        monacogp_dpram16 #(.AW(15)) u_ram(clk,ram_wa,ram_d[b*16+:16],ram_we,,ram_ra,ram_q[b*16+:16]);
     end endgenerate
     reg [11:0] prev [0:359][0:239];
     reg [11:0] cur  [0:359][0:239];

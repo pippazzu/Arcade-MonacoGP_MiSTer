@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Pro bonus lamps on the score panel overlay: sheet I's lamp PROMs
-// (jtmonacogp_lamps.v) driving the panel's lamp box (jtmonacogp_panel.v,
+// (monacogp_lamps.v) driving the panel's lamp box (monacogp_panel.v,
 // pro = 1).
 // 1. The PROM contents: every one of the 32 addresses is applied and the
 //    element lines and the selected common are checked against
@@ -14,7 +14,7 @@
 //    bottom bar lamps 1..bonuses red, every other lamp black. There are 14
 //    lamps a bar (Aldo); a count of 15 shows all 14.
 //    G26 is taken as the top bar and Gd as the bottom bar, as in
-//    jtmonacogp_game.v (the reconstruction's assumption 3).
+//    monacogp_game.v (the reconstruction's assumption 3).
 // Output: panel_lamps.ppm, the upright panel and lamp box for cars 11,
 // bonuses 3.
 `timescale 1ns/1ps
@@ -23,16 +23,16 @@ module tb_panel_lamps;
     always #5 clk = ~clk;
     reg  [3:0] bonus = 0;
     wire [14:0] g26, gd;
-    jtmonacogp_lamps u_lamps(.clk(clk),.rst(rst),.cen(cen),.v2(v2),.bonus(bonus),.g26(g26),.gd(gd));
+    monacogp_lamps u_lamps(.clk(clk),.rst(rst),.cen(cen),.v2(v2),.bonus(bonus),.g26(g26),.gd(gd));
     reg [8:0] x = 0, y = 0;
     wire [11:0] rgb;
-    jtmonacogp_panel u_panel(.clk(clk),.rst(rst),.pxl_cen(1'b0),.scan(3'd0),.row_on(8'd0),.seg(28'd0),
+    monacogp_panel u_panel(.clk(clk),.rst(rst),.pxl_cen(1'b0),.scan(3'd0),.row_on(8'd0),.seg(28'd0),
         .x(x),.y(y),.show(1'b1),.pro(1'b1),.cars_lamps(g26),.bonus_lamps(gd),
-        .tenk(1'b0),
+        .tenk(1'b0),.srs(16'h2340),.srs_flag(1'b1),
         .rgb_in(12'h5a5),.rgb_out(rgb));
 
-    // the lamp box sits right below the nine-line box
-    localparam integer U0 = 64, W0 = 88, BW = 112, BH = 178, LW0 = W0 + BH, LBH = 50;
+    // the lamps are at the top of the Pro box, above SUPER RACER and 1ST
+    localparam integer U0 = 64, BW = 112, BH = 178, LW0 = 53, LBH = 50, PH = 76;
     localparam integer LU = 11, LP = 6, GREEN = 9, NL = 14;
 
     // ---------------------------------------------------- the PROM file
@@ -151,8 +151,8 @@ module tb_panel_lamps;
             show_counts(cars_list[i], bon_list[i]);
             if (i == 4) begin
                 fp = $fopen($sformatf("%0s/panel_lamps.ppm", outdir), "w");
-                $fwrite(fp, "P3\n%0d %0d\n15\n", BW, BH + LBH);
-                for (wi = W0; wi < LW0 + LBH; wi = wi + 1)
+                $fwrite(fp, "P3\n%0d %0d\n15\n", BW, PH + BH);
+                for (wi = LW0; wi < LW0 + PH + BH; wi = wi + 1)
                     for (ui = U0; ui < U0 + BW; ui = ui + 1) begin
                         x = wi; y = 239 - ui; #1;
                         $fwrite(fp, "%0d %0d %0d\n", rgb[11:8], rgb[7:4], rgb[3:0]);

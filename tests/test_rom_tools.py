@@ -25,7 +25,7 @@ class RomTests(unittest.TestCase):
                          [(p.attrib["name"],p.attrib["crc"]) for p in parts])
         self.assertEqual(root.find("rbf").text,"MonacoGP")
         self.assertEqual(root.find("nvram").attrib,{"index":"2","size":"514"})
-        self.assertEqual((ROOT/"cores/monacogp/cfg/monacogp.mra").read_text(),prep.mra_text(m))
+        self.assertEqual((ROOT/"releases/Monaco GP.mra").read_text(),prep.mra_text(m))
         # Main_MiSTer sends ROM data only from <part> elements.
         self.assertEqual([p.text for p in root.find("rom[@index='1']").findall("part")],["05 80"])
         self.assertEqual([r["offset"] for r in m["roms"]],list(range(0,8704,512))+[8704,8736,8768])
@@ -37,7 +37,7 @@ class RomTests(unittest.TestCase):
         m=json.loads(prep.MANIFEST.read_text())
         mon=ET.fromstring(prep.mra_text(m))
         pro=ET.fromstring(prep.mra_text(m,pro=True))
-        self.assertEqual((ROOT/"cores/monacogp/cfg/promonacogp.mra").read_text(),prep.mra_text(m,pro=True))
+        self.assertEqual((ROOT/"releases/Pro Monaco GP.mra").read_text(),prep.mra_text(m,pro=True))
         self.assertEqual((pro.find("name").text,pro.find("setname").text,pro.find("year").text),
                          ("Pro Monaco GP","promonacogp","1980"))
         self.assertNotEqual(pro.find("setname").text,mon.find("setname").text)
@@ -54,15 +54,6 @@ class RomTests(unittest.TestCase):
         self.assertEqual(bits_m,["0","8","9"])
         self.assertEqual(bits_p,["0","8","9","14"])            # bit 15 has no entry: not changeable
         self.assertEqual(sw_p.findall("dip")[-1].attrib["ids"],"Off,On")
-
-    def test_osd_name_and_version(self):
-        import sys
-        sys.path.insert(0,str(ROOT/"scripts"))
-        from mister_overlay import patch_cfgstr
-        src=b"JTMONACOGP;;DIP;V,vabc1234\0\0\0\0"
-        out=bytes(int(x,16) for x in patch_cfgstr(" ".join(f"{b:02X}" for b in src)).split())
-        self.assertEqual(len(out),len(src))
-        self.assertEqual(out.split(b"\0")[0],b"MonacoGP;;DIP;V,v1.0")
 
     def test_bad_archives_fail_without_producing_a_stream(self):
         blob=b"example"

@@ -34,24 +34,21 @@ def read_roms(archive, manifest):
     return bytes(stream), report
 
 CORE_MOD="05 80"
-CORE_MOD_NOTE=(" core_mod: bit 0 vertical screen; bit 2 set: JTFRAME XORs it with\n"
-               "       dip_flip (high while OSD Flip screen is Off) to choose the frame\n"
-               "       buffer's direction, so set it turns the picture clockwise while the\n"
-               "       flip is off, as the cabinet's monitor is turned ")
+CORE_MOD_NOTE=(" core_mod: bit 0 vertical screen; bit 2 the turn's direction,\n"
+               "       clockwise as the cabinet's monitor is turned ")
 
 SWITCHES_NOTE=""" The boards' setting switches (OSD "DIP Switches"), 0 = the default:
        bit 0, sheet A's changeover switch; bit 8, DIP SW. 2's contact that
        sends the back sound (D-2, R424) into the front speaker's mix;
        bit 9, DIP SW. 2 contact 2-15 (R423, a louder explosion).
-       jtmonacogp_game.v reads them from dipsw. """
+       monacogp_game.v reads them from dipsw. """
 SWITCHES=[("Coin, play","0","1 coin 1 play,1 coin 2 plays"),
           ("Back sound in front mix","8","On,Off"),
           ("Louder explosion","9","Off,On")]
 
 # Pro Monaco GP (#89): the same RBF and PROM set; the MRA sets dipsw[15]
-# (pro, jtmonacogp_game.v) in its switch default and gives it no <dip>
-# entry, so the OSD cannot change it. JTFRAME does not pass core_mod to the
-# game, so a hidden DIP bit is the per-MRA setting. Its own setname keeps its
+# (pro, monacogp_game.v) in its switch default and gives it no <dip>
+# entry, so the OSD cannot change it. Its own setname keeps its
 # NVRAM (high scores) and DIP files apart from Monaco GP's. The Pro board's
 # RAM RESET switch (sheet I, SW.1) is dipsw[14], on this DIP page only.
 PRO_SWITCHES_NOTE=""" The boards' setting switches (OSD "DIP Switches"), 0 = the default:
@@ -61,7 +58,7 @@ PRO_SWITCHES_NOTE=""" The boards' setting switches (OSD "DIP Switches"), 0 = the
        bit 14, the Pro board's RAM RESET switch (sheet I, SW.1): On holds it
        closed and clears the score memory (all 256 slots to 0000), then set
        it back to Off; bit 15, set and not shown: the Pro board (pro in
-       jtmonacogp_game.v). jtmonacogp_game.v reads them from dipsw. """
+       monacogp_game.v). monacogp_game.v reads them from dipsw. """
 PRO_SWITCHES=SWITCHES+[("RAM reset (board switch)","14","Off,On")]
 
 MRA_ORDER=["pra125.ic59","pra126.ic65","pra131.ic71","pra127.ic77","pra128.ic84","pra129.ic91",
@@ -82,12 +79,11 @@ def mra_text(manifest, pro=False):
         ET.SubElement(root,key).text=value
     ET.SubElement(root,"buttons",names="Accelerate,Gear,Scoreboard,Start,Coin",default="A,B,Y,Start,Select")
     rom=ET.SubElement(root,"rom",index="0",zip="monacogp.zip",md5="None")
-    # mem.yaml's order (rom00..rom19), which is what the core loads
+    # monacogp_mem.v's order (rom00..rom19), which is what the core loads
     by_name={r["name"]:r for r in manifest["roms"]}
     for name in MRA_ORDER:
         ET.SubElement(rom,"part",name=name,crc=by_name[name]["crc32"])
-    # core_mod as JTFRAME's MRA tool writes it (src/jtframe/mra/core_mod.go):
-    # byte 0 = 05 (bit 0 vertical; bit 2, see the comment written below);
+    # core_mod: byte 0 = 05 (bit 0 vertical; bit 2, see the comment written below);
     # byte 1 = 80, unity volume. Main_MiSTer sends only <part> data, so the
     # bytes go in a part.
     root.append(ET.Comment(CORE_MOD_NOTE))
@@ -97,7 +93,7 @@ def mra_text(manifest, pro=False):
     sw=ET.SubElement(root,"switches",default="00,80" if pro else "00,00",base="16",page_id="1",page_name="Switches")
     for name,bits,ids in (PRO_SWITCHES if pro else SWITCHES):
         ET.SubElement(sw,"dip",name=name,bits=bits,ids=ids)
-    # the high scores' file, as JTFRAME_IOCTL_RD in macros.def
+    # the high scores' file (monacogp_mem.v)
     ET.SubElement(root,"nvram",index="2",size="514")
     ET.indent(root,space="  ")
     return '<?xml version="1.0" encoding="utf-8"?>\n'+ET.tostring(root,encoding="unicode")+'\n'

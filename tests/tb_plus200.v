@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Pro +200 graphic on the real raster (pro/docs/trace/SHEET_M_C_PLUS200_TRACE.md):
-// sheet M (jtmonacogp_rescue.v) and sheet C (jtmonacogp_colour.v), both with
+// sheet M (monacogp_rescue.v) and sheet C (monacogp_colour.v), both with
 // pro = 1, on the sheet E timing. BONUS CP (sheet N) is held high for two
 // frames, then low for one. V-(4) is sheet B's decoder output 4, formed here
 // as the trace reads it (7442, A, B, C = V5, V6, V7, D at GND). The other
@@ -34,8 +34,8 @@ module tb_plus200;
     wire pcen, p2cen;
     wire [8:0] h,v,x,y,hp,vp;
     wire hb,vb,hs,vs;
-    jtmonacogp_cen u_cen(.clk(clk),.cen14(p2cen),.cen7(pcen));
-    jtmonacogp_timing u_timing(.clk(clk),.rst(rst),.pxl_cen(pcen),.h(h),.v(v),
+    monacogp_x1_cen u_cen(.clk(clk),.cen14(p2cen),.cen7(pcen));
+    monacogp_timing u_timing(.clk(clk),.rst(rst),.pxl_cen(pcen),.h(h),.v(v),
         .hblank(hb),.vblank(vb),.hs(hs),.vs(vs),.x(x),.y(y),.hpos(hp),.vpos(vp));
 
     // Sheet B's decoder, as the trace reads it: output n low for V7..V5 = n
@@ -48,7 +48,7 @@ module tb_plus200;
 
     // ---------------- Sheet M
     wire plus200_n, busy;
-    jtmonacogp_rescue #(.IC18_PIXELS(143)) dut(
+    monacogp_rescue #(.IC18_PIXELS(143)) dut(
         .clk(clk),.rst(rst),.pxl_cen(pcen),.h(h),.v(v),.hs(hs),.vdec_n(vd),.mh(5'd0),
         .vs4(1'b0),.vs16(1'b0),.vs32(1'b0),.vs64(1'b0),
         .extend(1'b0),.extend_n(1'b1),.game_n(1'b1),.coin_in_n(1'b1),.ex_signal_cp_n(1'b1),
@@ -74,7 +74,7 @@ module tb_plus200;
     wire [3:0] grb_hi, grb_lo, code_hi, code_lo, red, green, blue;
     wire [3:0] o_grb_hi, o_grb_lo, o_code_hi, o_code_lo, o_red, o_green, o_blue;
 `define PLUS200_SHEET_C(name, pro_in, p_n, ghi, glo, chi, clo, r, g, b) \
-    jtmonacogp_colour name(.clk(clk),.rst(rst),.cen7(pcen), \
+    monacogp_colour name(.clk(clk),.rst(rst),.cen7(pcen), \
         .area(5'd0),.other_body_n(1'b1),.other_tiar_n(1'b1),.other_car_n(1'b1), \
         .road_n(1'b1),.road(1'b0),.tg_g_n(1'b1),.tg_bl_n(1'b0),.house_st_n(1'b1), \
         .grass_area_n(1'b1),.grass_w_n(1'b1),.house_n(4'hf),.tunnel_ap(1'b0),.bridge_ap(1'b0), \

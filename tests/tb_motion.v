@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Sheet B road-motion counters and text. The RTL (jtmonacogp_motion.v) and
+// Sheet B road-motion counters and text. The RTL (monacogp_motion.v) and
 // the pin-wired reference (tests/sheet_b_reference.v) see the same stimulus
 // on the real sheet E raster.
 //
@@ -38,8 +38,8 @@ module tb_motion #(parameter integer TEXT_FRAMES = 3, MOVE_FRAMES = 170,
     reg clk=0, rst=1;
     always #10.416666667 clk=~clk;                   // 48 MHz
 
-    // PR-133 as stored in the core: the PROM bank of jtmonacogp_proms.v at
-    // offset 4096, written the way JTFRAME downloads the whole image. (The
+    // PR-133 as stored in the core: the PROM bank of monacogp_proms.v at
+    // offset 4096, written the way MiSTer downloads the whole image. (The
     // other 19 banks would triple the simulation time.)
     reg wr=0;
     reg [25:0] wa=0;
@@ -48,14 +48,14 @@ module tb_motion #(parameter integer TEXT_FRAMES = 3, MOVE_FRAMES = 170,
     reg [1023:0] path, outdir;
     wire [8:0] a133;
     wire [7:0] q133;
-    jtmonacogp_prom #(.BASE(4096)) u_pr133(.clk(clk),.addr(a133),.q(q133),
+    monacogp_prom #(.BASE(4096)) u_pr133(.clk(clk),.addr(a133),.q(q133),
         .wr(wr),.wr_addr(wa),.wr_data(wd));
 
     wire pcen, p2cen;
     wire [8:0] h,v,x,y,hp,vp;
     wire hb,vb,hs,vs;
-    jtmonacogp_cen u_cen(.clk(clk),.cen14(p2cen),.cen7(pcen));
-    jtmonacogp_timing u_timing(.clk(clk),.rst(rst),.pxl_cen(pcen),.h(h),.v(v),
+    monacogp_x1_cen u_cen(.clk(clk),.cen14(p2cen),.cen7(pcen));
+    monacogp_timing u_timing(.clk(clk),.rst(rst),.pxl_cen(pcen),.h(h),.v(v),
         .hblank(hb),.vblank(vb),.hs(hs),.vs(vs),.x(x),.y(y),.hpos(hp),.vpos(vp));
 
     // ---------------- Stimulus (changes at the 7 MHz edge)
@@ -74,7 +74,7 @@ module tb_motion #(parameter integer TEXT_FRAMES = 3, MOVE_FRAMES = 170,
     wire d_mhld_n, d_m1vld_n, d_m2vld_n, d_exgo_n, d_coinst_n;
     wire d_q1, d_q2, d_q68, d_vsel, d_strobe_n, d_txt;
     wire d_display_n, d_dext, d_dext_n, d_dgame_n;
-    jtmonacogp_motion #(.M1V_INIT(M1V_INIT),.M2V_INIT(M2V_INIT),.IC72A(IC72A)) dut(.clk(clk),.rst(rst),.pxl_cen(pcen),.h(h),.hs(hs),.v(v),
+    monacogp_motion #(.M1V_INIT(M1V_INIT),.M2V_INIT(M2V_INIT),.IC72A(IC72A)) dut(.clk(clk),.rst(rst),.pxl_cen(pcen),.h(h),.hs(hs),.v(v),
         .sp(sp),.vs2(vs2),.vs4(vs4),.vs16(vs16),
         .coin_in_n(coin_in_n),.coin_in_e1_n(coin_in_e1_n),.ex_signal_n(ex_signal_n),
         .game_n(game_n),.in_reset_n(in_reset_n),.tunnel_bridge_n(tunnel_bridge_n),

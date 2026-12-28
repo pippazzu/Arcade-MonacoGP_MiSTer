@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// The D-2 rescue siren and back sound (jtmonacogp_snd_d2.v) at 48 MHz, one
+// The D-2 rescue siren and back sound (monacogp_snd_d2.v) at 48 MHz, one
 // model step every 100 clocks, through the 6 s scenario of the SPICE
 // reference (tests/sound/d2_reference.py). The inputs come from
 // OUT/d2_stim.txt, written by tests/sound/d2_verilog_check.py: the number
@@ -22,7 +22,7 @@ module tb_snd_d2;
     wire signed [35:0] v_env_r, v_env_f, v_con41, v_con45, v_mc41o, v_mc45o, v_o40_7, v_z, v_o44_7;
     wire signed [35:0] v_o42_1, v_o43_7, v_i410, v_i424, v_saw, v_o40_1;
     wire        done, v_o42_8, v_o43_14, v_o43_1, v_o44_14, v_o555;
-    jtmonacogp_snd_d2 uut(
+    monacogp_snd_d2 uut(
         .clk(clk),.rst(rst),.start(tick),.resc(resc),.mute(mute),.dip_back(1'b1),.i_bk(i_bk),
         .i_mix(i_mix),.padr(padr),.done(done),
         .v_env_r(v_env_r),.v_env_f(v_env_f),.v_con41(v_con41),.v_con45(v_con45),

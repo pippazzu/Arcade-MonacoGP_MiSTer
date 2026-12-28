@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Pro bonus lamps under the score overlay (jtmonacogp_hud.v, pro = 1).
+// Pro bonus lamps under the score overlay (monacogp_hud.v, pro = 1).
 // For a set of (cars overtaken, stored bonuses) lamp words the whole raster
 // is swept and every pixel of the strip under the score is checked (lamps
 // 1 x 2 pixels, 2 apart, from 2 pixels into the strip): lamp k
@@ -19,7 +19,7 @@ module tb_hud_lamps;
     // a background that is none of the overlay's colours
     wire [8:0] bu = 9'd239 - y;
     wire [11:0] bg = (bu >= 9'd72 && bu < 9'd168) ? 12'h777 : 12'h5a5;
-    jtmonacogp_hud u_hud(.x(x),.y(y),.show_score(show),.show_gear(1'b1),
+    monacogp_hud u_hud(.x(x),.y(y),.show_score(show),.show_gear(1'b1),
         .t_tens(4'd4),.t_units(4'd7),.score(16'h1260),.high_gear(hi),
         .pro(pro),.cars_lamps(cars),.bonus_lamps(bon),
         .rgb_in(bg),.rgb_out(rgb));

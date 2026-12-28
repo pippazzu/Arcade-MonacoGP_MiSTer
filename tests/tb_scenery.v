@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Sheet D scenery logic. The RTL (jtmonacogp_scenery.v) and the pin-wired
+// Sheet D scenery logic. The RTL (monacogp_scenery.v) and the pin-wired
 // reference (tests/sheet_d_reference.v) see the same stimulus on the real
 // sheet E raster, with M1V, M2V and their load lines from the sheet B RTL
-// (jtmonacogp_motion.v) moving a line every frame (/IN RESET low).
+// (monacogp_motion.v) moving a line every frame (/IN RESET low).
 //
 // - Every output and 24 internal state bits are compared for every pixel.
 //   The reference's inputs change at the RTL's capture edge and its outputs
@@ -44,7 +44,7 @@ module tb_scenery #(parameter integer FAST = 0, FRAMES = 40, PIC0 = 20,
     always #10.416666667 clk=~clk;                   // 48 MHz
 
     // PR-134 to PR-137 as stored in the core: the PROM banks of
-    // jtmonacogp_proms.v at offsets 4608 to 6144, written the way JTFRAME
+    // monacogp_proms.v at offsets 4608 to 6144, written the way MiSTer
     // downloads the whole image.
     reg wr=0;
     reg [25:0] wa=0;
@@ -53,16 +53,16 @@ module tb_scenery #(parameter integer FAST = 0, FRAMES = 40, PIC0 = 20,
     reg [1023:0] path, outdir;
     wire [8:0] a134, a135, a136, a137;
     wire [7:0] q134, q135, q136, q137;
-    jtmonacogp_prom #(.BASE(4608)) u_pr134(.clk(clk),.addr(a134),.q(q134),.wr(wr),.wr_addr(wa),.wr_data(wd));
-    jtmonacogp_prom #(.BASE(5120)) u_pr135(.clk(clk),.addr(a135),.q(q135),.wr(wr),.wr_addr(wa),.wr_data(wd));
-    jtmonacogp_prom #(.BASE(5632)) u_pr136(.clk(clk),.addr(a136),.q(q136),.wr(wr),.wr_addr(wa),.wr_data(wd));
-    jtmonacogp_prom #(.BASE(6144)) u_pr137(.clk(clk),.addr(a137),.q(q137),.wr(wr),.wr_addr(wa),.wr_data(wd));
+    monacogp_prom #(.BASE(4608)) u_pr134(.clk(clk),.addr(a134),.q(q134),.wr(wr),.wr_addr(wa),.wr_data(wd));
+    monacogp_prom #(.BASE(5120)) u_pr135(.clk(clk),.addr(a135),.q(q135),.wr(wr),.wr_addr(wa),.wr_data(wd));
+    monacogp_prom #(.BASE(5632)) u_pr136(.clk(clk),.addr(a136),.q(q136),.wr(wr),.wr_addr(wa),.wr_data(wd));
+    monacogp_prom #(.BASE(6144)) u_pr137(.clk(clk),.addr(a137),.q(q137),.wr(wr),.wr_addr(wa),.wr_data(wd));
 
     wire pcen, p2cen;
     wire [8:0] h,v,x,y,hp,vp;
     wire hb,vb,hs,vs;
-    jtmonacogp_cen u_cen(.clk(clk),.cen14(p2cen),.cen7(pcen));
-    jtmonacogp_timing u_timing(.clk(clk),.rst(rst),.pxl_cen(pcen),.h(h),.v(v),
+    monacogp_x1_cen u_cen(.clk(clk),.cen14(p2cen),.cen7(pcen));
+    monacogp_timing u_timing(.clk(clk),.rst(rst),.pxl_cen(pcen),.h(h),.v(v),
         .hblank(hb),.vblank(vb),.hs(hs),.vs(vs),.x(x),.y(y),.hpos(hp),.vpos(vp));
 
     // ---------------- Sheet B (RTL)
@@ -73,7 +73,7 @@ module tb_scenery #(parameter integer FAST = 0, FRAMES = 40, PIC0 = 20,
     wire [7:0] m1v, m2v;
     wire [5:1] vdec_n;
     wire b_mhld_n, m1vld_n, m2vld_n;
-    jtmonacogp_motion #(.M1V_INIT(8'hd0),.M2V_INIT(8'h40)) u_motion(.clk(clk),.rst(rst),.pxl_cen(pcen),
+    monacogp_motion #(.M1V_INIT(8'hd0),.M2V_INIT(8'h40)) u_motion(.clk(clk),.rst(rst),.pxl_cen(pcen),
         .h(h),.hs(hs),.v(v),.sp(sp),.vs2(1'b0),.vs4(1'b0),.vs16(1'b1),
         .coin_in_n(1'b1),.coin_in_e1_n(1'b1),.ex_signal_n(1'b1),.game_n(1'b1),
         .in_reset_n(in_reset_n),.tunnel_bridge_n(tunnel_bridge_n),
@@ -116,7 +116,7 @@ module tb_scenery #(parameter integer FAST = 0, FRAMES = 40, PIC0 = 20,
     wire [23:0] d_dbg;
     wire d_dtime, d_slow, d_belt, d_slipo, d_c100;
     wire [7:0] d_dbgp;
-    jtmonacogp_scenery #(.IC90_TYPE(IC90_TYPE),.IC66_NAND(IC66_NAND)) dut(.clk(clk),.rst(rst),.pxl_cen(pcen),
+    monacogp_scenery #(.IC90_TYPE(IC90_TYPE),.IC66_NAND(IC66_NAND)) dut(.clk(clk),.rst(rst),.pxl_cen(pcen),
         .hs(hs),.v7(v[7]),.v8(v[8]),.mh(mh),.mhl_n(mhl_n),.m1v(m1v),.m2v(m2v),
         .m1vl_n(m1vld_n),.m2vl_n(m2vld_n),.v4dec_n(vdec_n[4]),
         .extend(extend),.coin_in_n(coin_in_n),.s100(s100),

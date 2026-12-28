@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// The score panel overlay's colours (jtmonacogp_panel.v, not original
+// The score panel overlay's colours (monacogp_panel.v, not original
 // circuitry). After each of a set of random LED states, the whole 360 x 240
 // raster is swept with the panel shown, then once with it hidden:
 // - inside the box only black, the game's full red 12'hf00 and the caption
@@ -8,8 +8,8 @@
 // - segment a of every digit of lines 1ST..SCORE is 12'hf00 when its
 //   segment line was captured lit and black when not (no dim red ghost).
 // The first 8 states run with pro = 0 and random lamp inputs, which must not
-// change anything. Then 4 states with pro = 1 (the Pro lamp box below the
-// box) and random lamps: the game's green 12'h0f0 is allowed there only,
+// change anything. Then 4 states with pro = 1 (the Pro lamps at the top of
+// a taller box) and random lamps: the game's green 12'h0f0 is allowed there only,
 // each lamp pixel is green (top bar, lamps 1..9), red (top bar 10..14 and
 // the bottom bar) or black as its input says, and the rest of the lamp box
 // is black or caption. A last sweep hides the panel with pro = 1.
@@ -24,18 +24,18 @@ module tb_panel_colour;
     reg [8:0] x = 0, y = 0;
     wire [11:0] rgb;
     wire [11:0] bg = 12'h5a5;
-    jtmonacogp_panel uut(.clk(clk),.rst(rst),.pxl_cen(pxl_cen),.scan(scan),.row_on(row_on),.seg(seg),
+    monacogp_panel uut(.clk(clk),.rst(rst),.pxl_cen(pxl_cen),.scan(scan),.row_on(row_on),.seg(seg),
         .x(x),.y(y),.show(show),.pro(pro),.cars_lamps(cars_lamps),.bonus_lamps(bonus_lamps),
         // sheet I/K's Pro additions held off; their colours are in tb_panel.v
-        .tenk(1'b0),
+        .tenk(1'b0),.srs(16'd0),.srs_flag(1'b0),
         .rgb_in(bg),.rgb_out(rgb));
 
-    // the layout of jtmonacogp_panel.v, upright: u = 239 - y, w = x
-    localparam integer U0 = 64, W0 = 88, BW = 112, BH = 178, LH = 19, DU = 56, DP = 12;
-    // the Pro lamp box: just below, 50 lines; lamps 5 wide at a pitch of 6
+    // the layout of monacogp_panel.v, upright: u = 239 - y, w = x
+    localparam integer U0 = 64, BW = 112, BH = 178, LH = 19, DU = 56, DP = 12;
+    // the Pro lamps: the first 50 of 76 lines above the box; lamps 5 wide at a pitch of 6
     // from column 11, rows 16..21 (top bar) and 37..42 (bottom bar)
-    // the lamp box sits right below the box, which has nine lines with either board
-    localparam integer LW0 = W0 + BH, LBH = 50, LU = 11, LP = 6, GREEN = 9, NL = 14;
+    wire [31:0] W0 = pro ? 129 : 88;      // the nine-line box
+    localparam integer LW0 = 53, LBH = 76, LU = 11, LP = 6, GREEN = 9, NL = 14;
     reg [27:0] model [0:7];             // segments captured per row
     integer seed = 32'h52454431, k, s, xi, yi, u, w, bu, bw, ln, lw, pos, su, checked = 0;
     integer n_black = 0, n_red = 0, n_cap = 0, segs_lit = 0, segs_dark = 0;

@@ -4,7 +4,7 @@
 // package is modelled from its data sheet pin functions and wired by IC and
 // pin number from pro/docs/trace/SHEET_N_TRACE.md (second pass). Self-
 // contained: the rn_ models below are written for this file and share no
-// code with cores/monacogp/hdl/jtmonacogp_bonus.v.
+// code with cores/monacogp/hdl/monacogp_bonus.v.
 //
 // Timing rule ("settled layers", the rule of tests/sheet_f_reference.v). The
 // delays are NOT TTL delays; they make the circuit settle in layers, the rule

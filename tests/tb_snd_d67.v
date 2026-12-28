@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// The D-6/D-7 other-car sounds (jtmonacogp_snd_d67.v) at 48 MHz, one model
+// The D-6/D-7 other-car sounds (monacogp_snd_d67.v) at 48 MHz, one model
 // step every 100 clocks, through the 3 s scenario of the SPICE reference
 // (tests/sound/d67_reference.py). The inputs come from OUT/d67_stim.txt,
 // written by tests/sound/d67_verilog_check.py: the number of steps, then
@@ -31,7 +31,7 @@ module tb_snd_d67;
     wire signed [35:0] v_con20, v_con19, v_con34, v_con33, v_cv1, v_cv2;
     wire signed [35:0] v_o1, v_o2, v_o3, v_con1, v_con2, v_o1b, v_snd1, v_snd2;
     wire        done, v_q59a, v_q59b, v_q58, v_c292, v_c2913;
-    jtmonacogp_snd_d67 uut(
+    monacogp_snd_d67 uut(
         .clk(clk),.rst(rst),.r109(R109),.tick(tick),.acc(acc),.fs_n(fs_n),
         .i_mf(i_mf),.i_mb(i_mb),.done(done),.v_front(v_front),.v_r6(v_r6),
         .v_feed(v_feed),.v_r14(v_r14),.v_r28(v_r28),.v_u1(v_u1),.v_u2(v_u2),

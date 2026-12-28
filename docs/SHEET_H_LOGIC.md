@@ -1,11 +1,11 @@
-# Sheet H logic (jtmonacogp_cars)
+# Sheet H logic (monacogp_cars)
 
-`cores/monacogp/hdl/jtmonacogp_cars.v` implements every gate, latch,
+`cores/monacogp/hdl/monacogp_cars.v` implements every gate, latch,
 flip-flop, counter, one-shot and PROM path of sheet H (96577-P, manual
 420-0358, PDF page 28). It follows the pin tables in
 [trace/SHEET_H_TRACE.md](trace/SHEET_H_TRACE.md). It is a standalone module:
 it is **not instantiated in the core yet**.
-- PR-132 is bank 7 of `jtmonacogp_proms.v` (offset 3584).
+- PR-132 is bank 7 of `monacogp_proms.v` (offset 3584).
 - PR-38 and PR-39 are its 32-byte banks 17 and 18 (offsets 8704, 8736).
 
 ## What the sheet does

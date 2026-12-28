@@ -1,4 +1,4 @@
-# Sound board logic (jtmonacogp_sound)
+# Sound board logic (monacogp_snd_board)
 
 The sound board 96598-P (sheets D-1/7 to D-7/7, traced in
 [trace/SOUND_D1_TRACE.md](trace/SOUND_D1_TRACE.md) to
@@ -14,27 +14,27 @@ Milestone 1:
 
 - **D-4/7 control gates**: every gate that turns the sounds on and off from
   the game boards' signals.
-- **D-3/7 MY CAR SOUND**, the engine: `jtmonacogp_snd_d3.v`.
+- **D-3/7 MY CAR SOUND**, the engine: `monacogp_snd_d3.v`.
 - **D-4/7 mixer and SOUND OUT**: the summing amplifier IC66 b, C103, the
-  output network and the output mute; `jtmonacogp_snd_mix.v`.
-- The board top `jtmonacogp_sound.v`, connected in `jtmonacogp_game.v` to
-  sheets A and F and to JTFRAME's audio output.
+  output network and the output mute; `monacogp_snd_mix.v`.
+- The board top `monacogp_snd_board.v`, connected in `monacogp_game.v` to
+  sheets A and F and to the core's audio output.
 
 Milestone 2:
 
 - **D-4/7 sound sources**: the S2688 noise and its amplifier, the
   explosion (two noise band-passes, two MC3340s under 74123 envelopes,
   IC66 a), the skid tone (triangle oscillator, noise and the 555) and the
-  EXTEND beep (pad 14 EX.CP from sheet A); `jtmonacogp_snd_noise.v`,
-  `jtmonacogp_snd_expl.v` with two `jtmonacogp_snd_band.v`.
+  EXTEND beep (pad 14 EX.CP from sheet A); `monacogp_snd_noise.v`,
+  `monacogp_snd_expl.v` with two `monacogp_snd_band.v`.
 
 Milestone 3:
 
 - **D-6/7 and D-7/7 other cars**: two engine notes (D-6's banks) swept by
   D-7's ramps, restarted from pad C (/F-SOUND, sheet H); the front sum
-  into the D-4 mixer through R409; `jtmonacogp_snd_d67.v` with
-  `jtmonacogp_snd_d7ctl.v`, two `jtmonacogp_snd_d6bank.v`, two
-  `jtmonacogp_snd_d7car.v` and six `jtmonacogp_snd_mc3340.v`.
+  into the D-4 mixer through R409; `monacogp_snd_d67.v` with
+  `monacogp_snd_d7ctl.v`, two `monacogp_snd_d6bank.v`, two
+  `monacogp_snd_d7car.v` and six `monacogp_snd_mc3340.v`.
 
 Milestone 4:
 
@@ -42,8 +42,8 @@ Milestone 4:
   (rear and front envelopes on two MC3340s, a sawtooth VCO keyed by a
   555), pad P from sheet M; the back sound (the rear siren with the other
   cars' back output) to pad R and, through DIP SW. 2, into the D-4 mixer;
-  the front siren into the mixer through R410; `jtmonacogp_snd_d2.v` with
-  `jtmonacogp_snd_d2vco.v` and one shared `jtmonacogp_snd_mc3340.v`.
+  the front siren into the mixer through R410; `monacogp_snd_d2.v` with
+  `monacogp_snd_d2vco.v` and one shared `monacogp_snd_mc3340.v`.
 - The board's setting switches in the MRA's DIP menu (sheet A's changeover
   switch, DIP SW. 2's back-sound and louder-explosion contacts), and pad R
   as a second sound channel.
@@ -53,7 +53,7 @@ Milestone 5:
 - **D-1/7 slip-zone sound**: the S2688's noise through a band-pass whose
   centre an oscillator sweeps (a transistor shunting its input), gated by
   pad J (/SLIPZONE from sheet F) into the D-4 mixer through R412;
-  `jtmonacogp_snd_d1.v`.
+  `monacogp_snd_d1.v`.
 
 Milestone 6:
 
@@ -62,13 +62,13 @@ Milestone 6:
   oscillators, the filters, the envelope and the MC3340 into the D-4
   mixer through R408; its alarm line un-mutes SOUND OUT while the tune
   plays, and sheet A's MUTE pad (tilt) stops that;
-  `jtmonacogp_snd_d5.v`, with its PROM (prm40.ic21) from the ROM download.
+  `monacogp_snd_d5.v`, with its PROM (prm40.ic21) from the ROM download.
 
 Every sheet of the board is now in the core.
 
 ## The model step
 
-`jtmonacogp_sound.v` counts 100 clocks of the 48 MHz `clk` per model step
+`monacogp_snd_board.v` counts 100 clocks of the 48 MHz `clk` per model step
 (480 kHz, `DT` = 2.083 µs). At the start of a step it takes the game boards'
 signals and the gates computed from them and holds them through the step, so
 the result does not depend on where in a step an input changes. D-3 then runs
@@ -117,8 +117,8 @@ IC35 pin 4) un-mutes SOUND OUT while the hi-score tune plays; the gates
 take the alarm as D-5's previous step left it (one step, 2.08 µs, late).
 
 Sources in the core: /S-ACC1, SHIFT and /NON ROAD & POOL SLIP from sheet F
-(`jtmonacogp_control.v`, pads AR, AW, A20), /COIN IN and /GAME from sheet A
-(`jtmonacogp_coin.v`, through IC31 7407 buffers to pads A28 and AE), S-ACCE
+(`monacogp_control.v`, pads AR, AW, A20), /COIN IN and /GAME from sheet A
+(`monacogp_coin.v`, through IC31 7407 buffers to pads A28 and AE), S-ACCE
 A–D from sheet F.
 
 ## D-3/7 MY CAR SOUND
@@ -270,22 +270,22 @@ reference `tests/sound/spice/d4_effects.cir`.
     OUTPUT 3.3 V / 0.05 V through R405 10K to the R404 10K node, C101
     10 µF and R403 220K into the mixer.
 11. **EXTEND**: pad 14 EX.CP (5.0 V / 0.2 V) through 2.2 µF and R402 220K into
-    the mixer. EX.CP comes from sheet A (`jtmonacogp_coin.v`, IC85): V2
+    the mixer. EX.CP comes from sheet A (`monacogp_coin.v`, IC85): V2
     gated by Vs/16 (3.9 kHz, 8 frames on, 8 off) for the 1.34 s of the
     one-shot IC49, which /EX. SIGNAL CP fires when extended play is won.
 
 Each capacitor but C89 is stepped by Euler, like D-3. The band-passes' peak gain
 comes out about 2 % above an 8 times finer step, accepted.
 
-In the core, `jtmonacogp_snd_noise.v` computes the noise amplifier first and
+In the core, `monacogp_snd_noise.v` computes the noise amplifier first and
 pulses `namp_rdy`, then the triangle, IC63 d, CONTROL, the 555 (its eight
 sub-steps in 24 clocks) and EXTEND, and returns the R402 + R403 current, by
-clock 59 of the step; `jtmonacogp_snd_expl.v` counts the
-one-shots, starts its two `jtmonacogp_snd_band.v` (band-pass, envelope,
+clock 59 of the step; `monacogp_snd_expl.v` counts the
+one-shots, starts its two `monacogp_snd_band.v` (band-pass, envelope,
 MC3340: one per chain, each with its own multiplier and table ROM of 2,135
 36-bit words) on `namp_rdy`, then computes IC66 a, C100 and the R401 current.
 The generator is `tests/sound/d4s_fixed.py` (the fixed-point twin), which
-writes `jtmonacogp_snd_noise.vh`, `_band.vh` and `_expl.vh`.
+writes `monacogp_snd_noise.vh`, `_band.vh` and `_expl.vh`.
 
 ## D-6/7 and D-7/7 other cars
 
@@ -397,7 +397,7 @@ known.
 hardly modulated. Car 2's identical stage (R81 3.3K) is modulated deeply,
 and so are the board clips and the Saturn remake's recordings. Car 1 with
 3.3K matches the board clips' lines within about 2 %. The scan does not
-support 3.3K, so the default stays as drawn. `jtmonacogp_snd_d67`'s
+support 3.3K, so the default stays as drawn. `monacogp_snd_d67`'s
 input `r109` (the OSD's "Passing car R109") selects 0 = 330 Ω, 1 = 3.3K
 or 2 = 33K (Monza's redraw); the models take `r109` the same way, and the
 tests run option 1 against its twin as well.
@@ -416,16 +416,16 @@ again (about 23,000 times), so the step is now a sixteenth, which settles
 for any gain below 31 (6 flips in the scenario). The lag (about 16 steps,
 33 µs) acts only on the input's current beyond its linear part.
 
-In the core, `jtmonacogp_snd_d67.v` runs five blocks at each step start:
-`jtmonacogp_snd_d7ctl.v` (decoder to CAR CON, with the reset table),
-two `jtmonacogp_snd_d6bank.v` (cells, CONTROL node, bus and MC3340) and two
-`jtmonacogp_snd_d7car.v` (each car's two MC3340s and output networks). Each
-MC3340 is a `jtmonacogp_snd_mc3340.v` with its own multiplier and table ROM
+In the core, `monacogp_snd_d67.v` runs five blocks at each step start:
+`monacogp_snd_d7ctl.v` (decoder to CAR CON, with the reset table),
+two `monacogp_snd_d6bank.v` (cells, CONTROL node, bus and MC3340) and two
+`monacogp_snd_d7car.v` (each car's two MC3340s and output networks). Each
+MC3340 is a `monacogp_snd_mc3340.v` with its own multiplier and table ROM
 (1,750 36-bit words). When all five are done the top steps D-6's half-rail
 and the front sum and returns the R409 current; everything is done by
 clock 84 of the step. The back output (`i_mb`, the current into
 D-2 times 51K) waits for D-2. The generator is `tests/sound/d67_fixed.py`,
-which writes `jtmonacogp_snd_d67.vh`.
+which writes `monacogp_snd_d67.vh`.
 
 ## D-2/7 rescue siren and back sound
 
@@ -488,14 +488,14 @@ The MC3340s take the previous step's sawtooth and CONTROLs, and IC40 b the
 other cars' back current of the previous step (one step, 2.08 µs, late), as
 the core runs them side by side.
 
-In the core, `jtmonacogp_snd_d2.v` steps the envelopes, the CONTROLs and
+In the core, `monacogp_snd_d2.v` steps the envelopes, the CONTROLs and
 both output networks with one multiplier and a 708-word table ROM (the four
-steering tables); one `jtmonacogp_snd_mc3340.v` serves IC41 and then IC45;
-`jtmonacogp_snd_d2vco.v` (its own multiplier and a 642-word table ROM:
+steering tables); one `monacogp_snd_mc3340.v` serves IC41 and then IC45;
+`monacogp_snd_d2vco.v` (its own multiplier and a 642-word table ROM:
 TR16 and the slewing node) runs the 555 and the VCO beside them. Everything
 is done by clock 79 of the step. Outputs: the R410 and R424 currents times
 R414, and pad R. The generator is `tests/sound/d2_fixed.py`, which writes
-`jtmonacogp_snd_d2.vh`.
+`monacogp_snd_d2.vh`.
 
 The game wires pad P to sheet M's /RESCUE CP. BACK SOUND OUT feeds the
 cabinet's back speaker on the real machine; the core decimates pad R as a
@@ -568,12 +568,12 @@ higher (1,320 Hz, a wiper near 0.23); both boards warble more slowly
 (14.9 and 16.3 Hz) and ring more narrowly than the drawn parts give. These
 are for the tuning pass.
 
-In the core, `jtmonacogp_snd_d1.v` steps the whole sheet with one
+In the core, `monacogp_snd_d1.v` steps the whole sheet with one
 multiplier and a 901-word table ROM (the slewing node's table and the four
 coefficient tables); it is done by clock 61 of the step. Output: the R412
 current times R414. The generator is `tests/sound/d1_fixed.py`, which
-writes `jtmonacogp_snd_d1.vh`. The noise bit comes from
-`jtmonacogp_snd_noise.v` (`nbit`, this step's S2688 output from the step's
+writes `monacogp_snd_d1.vh`. The noise bit comes from
+`monacogp_snd_noise.v` (`nbit`, this step's S2688 output from the step's
 second clock).
 
 ## D-5/7 hi-score tune
@@ -698,7 +698,7 @@ as faulty or different. With R10 1K no recorded pitch is reachable; with
 ranges. The model's row 0 lasts about 4.5 clocks (latch 1 lets go at the
 first CLK high after HI SCORE); the boards give 3 to 8, an open item.
 
-In the core, `jtmonacogp_snd_d5.v` steps the whole sheet with one
+In the core, `monacogp_snd_d5.v` steps the whole sheet with one
 pipelined multiplier (a product issued in one state is read in the
 next) and one table ROM of 2,354 36-bit words (the turning points, the
 reset rates, the D4 diode and the MC3340's tables); the MC3340 is
@@ -706,9 +706,9 @@ computed inline on the same multiplier. It is done by clock 79 of the
 step. It holds the PROM's 32 bytes, written from the ROM download
 (offset 8768). Output: the R408 current times R414, and the alarm line.
 The generator is `tests/sound/d5_fixed.py`, which writes
-`jtmonacogp_snd_d5.vh` with the core's settings; the tests read the
+`monacogp_snd_d5.vh` with the core's settings; the tests read the
 SPICE reference's settings from a second include
-(`jtmonacogp_snd_d5_ref.vh`, written into the build directory, with
+(`monacogp_snd_d5_ref.vh`, written into the build directory, with
 `D5_REF` defined).
 
 ## Setting switches (DIP menu)
@@ -891,31 +891,31 @@ Four layers, each against the one above it:
      to the twin; against SPICE, cell frequencies within 0.60 %, lag within
      0.27 mV, CON mean within 0.025 V, MC3340 output mean within 0.080 V and
      RMS within 2.4 %, the mixer current's RMS within 1.7 %.
-   - `tb_snd_d4`: the D-4 sources alone (`jtmonacogp_snd_noise.v`,
-     `jtmonacogp_snd_expl.v`), the D-4 scenario below, 960,000 steps;
+   - `tb_snd_d4`: the D-4 sources alone (`monacogp_snd_noise.v`,
+     `monacogp_snd_expl.v`), the D-4 scenario below, 960,000 steps;
      `d4_verilog_check.py` compares 21 signals with the twin at every step
      and the window features with SPICE. Result (2 November): every step
      equal to the twin; all features within the tolerances, with the same
      differences as the floating-point model.
-   - `tb_snd_d67`: the other cars alone (`jtmonacogp_snd_d67.v`), the 3 s
+   - `tb_snd_d67`: the other cars alone (`monacogp_snd_d67.v`), the 3 s
      D-6/D-7 scenario, 1,440,000 steps, under Verilator (Icarus would take
      over two hours); `d67_verilog_check.py` compares 28 signals with the
      twin at every step and the window features with SPICE. Result
      (2 November): every step equal to the twin; finished by clock 84;
      all features within the tolerances (the same differences as the
      floating-point model); 3 / 2 / 2 step flips (at most 8).
-   - `tb_snd_d2`: D-2 alone (`jtmonacogp_snd_d2.v`), the 6 s D-2
+   - `tb_snd_d2`: D-2 alone (`monacogp_snd_d2.v`), the 6 s D-2
      scenario, 2,880,000 steps, under Verilator; `d2_verilog_check.py`
      compares 22 signals with the twin at every step and the window
      features with SPICE. Result (2 November): every step equal to the
      twin; finished by clock 82 (79 before each latch pass was split
      over two clocks, for timing); all features within the tolerances.
-   - `tb_snd_d1`: D-1 alone (`jtmonacogp_snd_d1.v`), the 3 s D-1
+   - `tb_snd_d1`: D-1 alone (`monacogp_snd_d1.v`), the 3 s D-1
      scenario, 1,440,000 steps, under Verilator; `d1_verilog_check.py`
      compares 7 signals with the twin at every step and the window
      features with SPICE. Result (2 November): every step equal to the
      twin; finished by clock 61; all features within the tolerances.
-   - `tb_snd_d5`: D-5 alone (`jtmonacogp_snd_d5.v`) with the reference's
+   - `tb_snd_d5`: D-5 alone (`monacogp_snd_d5.v`) with the reference's
      settings (`D5_REF`), the 3 s D-5 scenario, 1,440,000 steps, under
      Verilator; its PROM from the PROM image through the download port.
      `d5_verilog_check.py` compares 17 signals with the twin at every step
@@ -958,13 +958,13 @@ To regenerate the references (needs ngspice):
         python3 d3_check.py compare data/d3_spice_${s}_features.json ../../build/sound/d3_model_$s.npz
     done
     python3 d3_fixed.py check
-    python3 d3_fixed.py vh ../../cores/monacogp/hdl/jtmonacogp_snd_d3.vh
+    python3 d3_fixed.py vh ../../cores/monacogp/hdl/monacogp_snd_d3.vh
     python3 d4_reference.py ../../build/sound/full    # about 70 minutes
     python3 d4_verilog_check.py features ../../build/sound/full/d4_spice.npz data/d4_spice_features.json
     python3 d4_verilog_check.py model ../../build/sound/d4_model_features.json
     python3 d4s_fixed.py check
     python3 d4s_fixed.py vh ../../cores/monacogp/hdl
-    python3 d4_fixed.py vh ../../cores/monacogp/hdl/jtmonacogp_snd_mix.vh
+    python3 d4_fixed.py vh ../../cores/monacogp/hdl/monacogp_snd_mix.vh
     python3 characterize_d7_reset.py      # data/d7_reset_tr.json
     python3 d67_reference.py ../../build/sound        # about 40 minutes
     python3 d67_check.py features ../../build/sound/d67_spice.npz data/d67_spice_features.json
@@ -1081,7 +1081,7 @@ does with these part models. It is not a measurement of a real board.
 
 ## Open issues reported on the MiSTer (2 November 2026)
 
-Aldo played build `jtmonacogp_20261102d.rbf` (commit 350811c, D-1 to D-7)
+Aldo played build `monacogp_20261102d.rbf` (commit 350811c, D-1 to D-7)
 on his MiSTer and reported the following. His
 recordings are in the project files under `reference/recordings/`
 (`passing_cars/pass_1..5.wav`, `pass_skid.wav`, `pass_stop.wav`,
@@ -1100,7 +1100,7 @@ recordings are in the project files under `reference/recordings/`
      November, see "The ramps' upper limit" in the D-6/D-7 section);
      not yet heard on the MiSTer.
    Measured before both fixes:
-   - The core's pass matches the simulation of `jtmonacogp_snd_d67.v` (same
+   - The core's pass matches the simulation of `monacogp_snd_d67.v` (same
      lines at 146, 404, 545, 691 and 1,641 Hz), so it is the model, not the
      FPGA build.
    - The board's pass (all seven clips alike): lines at 141, 475, 533, 615
@@ -1150,7 +1150,7 @@ per 100-clock step. Mixer: one more multiplier. D-4: the noise and skid
 block one multiplier; each band chain one multiplier and 2,135 × 36 bits of
 table ROM; IC66 a one multiplier.
 
-Quartus 20.1.1 (`scripts/build_mister_docker.sh`, 2 November 2026, on main
+Quartus 20.1.1 (2 November 2026, on main
 with sheets I, J and K): D-3 2,291 ALMs, 18 M10K, 3 DSP blocks; the noise
 and skid block 1,213 ALMs, 5 DSP (two for the 555's output mean); the
 explosion 3,365 ALMs (each band chain about 1,385), 36 M10K, 9 DSP; the
@@ -1181,6 +1181,5 @@ this design missed 48 MHz by 0.745 ns on two paths, both fixed without
 changing a result: the picture's logic into the flip frame buffer's data
 input (the colour is now registered at the pixel enable and written a
 clock later) and D-2's rounding and shift after the state decoding (the
-shift is now registered with the product). Quartus 17.0.2 (an older
-version than JTCORES pins) does not fit this design: it builds the
+shift is now registered with the product). Quartus 17.0.2 does not fit this design: it builds the
 graphics PROMs and the rank memory from registers.

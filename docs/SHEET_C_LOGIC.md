@@ -1,6 +1,6 @@
-# Sheet C logic (jtmonacogp_colour)
+# Sheet C logic (monacogp_colour)
 
-`cores/monacogp/hdl/jtmonacogp_colour.v` implements the gates, the AREA
+`cores/monacogp/hdl/monacogp_colour.v` implements the gates, the AREA
 register and the priority encoder of sheet C (96578-P, manual 420-0358, PDF
 page 30), from the pin tables in
 [trace/SHEET_C_TRACE.md](trace/SHEET_C_TRACE.md). It gives the picture of
@@ -56,7 +56,7 @@ As wired; the colour names are the drawn suffixes.
 ## Sheet G's other lines
 
 /LIGHT, /SPLAY, /EXPLO. (Y), /EXPLO (R) and /EXPLO. AREA come from
-`jtmonacogp_effects.v` since 31 October (SHEET_G_LOGIC.md), held one pixel
+`monacogp_effects.v` since 31 October (SHEET_G_LOGIC.md), held one pixel
 like the player car's lines. Before that they were held inactive.
 
 ## Tests
@@ -101,8 +101,8 @@ brightness path (the upward 7430, IC47, IC53) and a fourth 7417 pull-down on
 blue only were traced only along the +200 path, where, with the red line
 low, they give the same result as this sheet.
 
-Ports: `pro`, `plus200_n` in (both in `jtmonacogp_colour` and
-`jtmonacogp_colour_mix`). In `jtmonacogp_game.v` `plus200_n` comes from
+Ports: `pro`, `plus200_n` in (both in `monacogp_colour` and
+`monacogp_colour_mix`). In `monacogp_game.v` `plus200_n` comes from
 sheet M (`m_plus200_n`) and `pro` is tied to 0.
 
 `tests/sheet_c_reference.v` puts /+200 on IC33's unwired pin 3 when `pro` is

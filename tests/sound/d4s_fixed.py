@@ -3,11 +3,11 @@
 """Fixed-point twin of the D-4 sound sources in Verilog and the generator of
 their constants and tables:
 
-  jtmonacogp_snd_noise.v  S2688, noise amplifier, skid tone (triangle,
+  monacogp_snd_noise.v  S2688, noise amplifier, skid tone (triangle,
                           IC63 d, 555), EXTEND CP       -> .vh
-  jtmonacogp_snd_band.v   one explosion band: band-pass, envelope, MC3340
+  monacogp_snd_band.v   one explosion band: band-pass, envelope, MC3340
                           chain (two instances, upper and lower) -> .vh
-  jtmonacogp_snd_expl.v   the 74123 one-shots, both bands, IC66 a -> .vh
+  monacogp_snd_expl.v   the 74123 one-shots, both bands, IC66 a -> .vh
 
 Arithmetic as d3_fixed.py: signals 2^28 per volt (36 bit), capacitor states
 2^44 per volt (52 bit), products mul(a, m, s) with a 27-bit coefficient. The
@@ -252,7 +252,7 @@ class ExplFixed:
         return i401
 
 class D4Fixed:
-    """The D-4 sources in one step, as jtmonacogp_sound.v runs them: the
+    """The D-4 sources in one step, as monacogp_snd_board.v runs them: the
     noise module first (its noise amplifier output feeds the bands)."""
     def __init__(self,loud=False):
         self.noise=NoiseFixed(); self.expl=ExplFixed(loud); self.out={}
@@ -290,14 +290,14 @@ def _rom(L,rom):
 
 def write_vh(hdl):
     hdl=Path(hdl)
-    L=_head("jtmonacogp_snd_noise.v"); _consts(L,NC); _coefs(L,NK)
+    L=_head("monacogp_snd_noise.v"); _consts(L,NC); _coefs(L,NK)
     L.append(f"localparam [4:0] NOISE_NUM = 5'd{M.NOISE_NUM}, NOISE_DEN = 5'd{M.NOISE_DEN};")
-    (hdl/"jtmonacogp_snd_noise.vh").write_text("\n".join(L)+"\n")
-    L=_head("jtmonacogp_snd_band.v"); _consts(L,BC); _coefs(L,BU+BL+BCOMMON); _rom(L,BAND_ROM)
-    (hdl/"jtmonacogp_snd_band.vh").write_text("\n".join(L)+"\n")
-    L=_head("jtmonacogp_snd_expl.v"); _consts(L,EC); _coefs(L,EA+EAL+EK)
+    (hdl/"monacogp_snd_noise.vh").write_text("\n".join(L)+"\n")
+    L=_head("monacogp_snd_band.v"); _consts(L,BC); _coefs(L,BU+BL+BCOMMON); _rom(L,BAND_ROM)
+    (hdl/"monacogp_snd_band.vh").write_text("\n".join(L)+"\n")
+    L=_head("monacogp_snd_expl.v"); _consts(L,EC); _coefs(L,EA+EAL+EK)
     L.append(f"localparam [15:0] TW_STEPS = 16'd{M.TW_STEPS};")
-    (hdl/"jtmonacogp_snd_expl.vh").write_text("\n".join(L)+"\n")
+    (hdl/"monacogp_snd_expl.vh").write_text("\n".join(L)+"\n")
 
 def check(seconds=2.0):
     """Both models through the d4_reference scenario; the largest

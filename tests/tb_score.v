@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Sheet I score counter. The RTL (jtmonacogp_score.v) and the pin-wired
+// Sheet I score counter. The RTL (monacogp_score.v) and the pin-wired
 // reference (tests/sheet_i_score_reference.v) see the same /SCORE CP,
 // /COIN & TEST and /INI. RESET; the four digits, the S-100 lines, S-100-D'
 // and SP. CONT. are compared one host clock after every pixel enable. The
@@ -21,12 +21,12 @@ module tb_score #(parameter integer PIXELS = 3000000, parameter [31:0] SEED = 32
     reg clk = 0, rst = 1;
     always #10.416666667 clk = ~clk;
     wire pcen, p2cen;
-    jtmonacogp_cen u_cen(.clk(clk),.cen14(p2cen),.cen7(pcen));
+    monacogp_x1_cen u_cen(.clk(clk),.cen14(p2cen),.cen7(pcen));
     reg scp_n = 1, ct_n = 1, ir_n = 1, rr_n = 1;
     wire [15:0] d, rd;
     wire [3:0] s, rs;
     wire s2, rs2, sp, rsp;
-    jtmonacogp_score dut(.clk(clk),.rst(rst),.pxl_cen(pcen),.score_cp_n(scp_n),.coin_test_n(ct_n),
+    monacogp_score dut(.clk(clk),.rst(rst),.pxl_cen(pcen),.score_cp_n(scp_n),.coin_test_n(ct_n),
         .ini_reset_n(ir_n),.pro(PRO != 0),.ram_reset_n(rr_n),.digits(d),.s100(s),.s100_d2(s2),.sp_cont(sp));
     sheet_i_score_reference #(.PRO(PRO)) reff(.score_cp_n(scp_n),.coin_test_n(ct_n),.ini_reset_n(ir_n),
         .ram_reset_n(rr_n),.digits(rd),.s100(rs),.s100_d2(rs2),.sp_cont(rsp));

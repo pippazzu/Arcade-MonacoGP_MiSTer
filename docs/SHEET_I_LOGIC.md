@@ -4,12 +4,12 @@ Four modules, each checked against a pin-wired reference:
 
 | Module | Sheet | Reference | Test |
 |---|---|---|---|
-| `jtmonacogp_score.v` | I, score counter (31 October) | `tests/sheet_i_score_reference.v` | `tb_score` |
-| `jtmonacogp_rank.v` | I, memory, search and ranking | `tests/sheet_i_rank_reference.v` | `tb_rank*` |
-| `jtmonacogp_ranks.v` | K, the five rank latches | `tests/sheet_k_reference.v` | `tb_rank*` |
-| `jtmonacogp_leds.v` | J, display scan, muxes, decoders | `tests/sheet_j_reference.v` | `tb_leds` |
+| `monacogp_score.v` | I, score counter (31 October) | `tests/sheet_i_score_reference.v` | `tb_score` |
+| `monacogp_rank.v` | I, memory, search and ranking | `tests/sheet_i_rank_reference.v` | `tb_rank*` |
+| `monacogp_ranks.v` | K, the five rank latches | `tests/sheet_k_reference.v` | `tb_rank*` |
+| `monacogp_leds.v` | J, display scan, muxes, decoders | `tests/sheet_j_reference.v` | `tb_leds` |
 
-`jtmonacogp_panel.v` draws the LED panel on screen. It is **not original
+`monacogp_panel.v` draws the LED panel on screen. It is **not original
 circuitry** (see "In the core").
 
 The pin-level reading of sheet I's memory and ranking part is in
@@ -85,7 +85,7 @@ QD: each pass then starts at the new slot, the new score is the first
 memory match of its pass, and R = 1 + the number of stored scores above it.
 Ties go to the newer score.
 
-`jtmonacogp_rank.v` and the reference take that reading by default
+`monacogp_rank.v` and the reference take that reading by default
 (`DOWN_INV = 1`). `DOWN_INV = 0` is the circuit as drawn; the test
 `rank_drawn` runs it. Which inverter or wire the board has for this is not
 known (no photo of that area); the logic needs only the inversion. The
@@ -149,20 +149,22 @@ The run times are in `scripts/run_tests.py`.
 
 ## In the core
 
-`jtmonacogp_game.v` connects the modules in the connected-sheets view:
+`monacogp_game.v` connects the modules in the connected-sheets view:
 the 14 MHz enable, H5 = h[5], V2 = v[2], Vs/16 from sheet H, GAME,
 /COIN & TEST and /INI. RESET from sheet A, the score from sheet I's
 counter, the timer from sheet A.
 
-`jtmonacogp_panel.v` (not original circuitry) draws the panel over the
+`monacogp_panel.v` (not original circuitry) draws the panel over the
 picture: 1ST..5TH, SCORE, OF (人中, players to date),
 RANK (位) and TIME, as seven-segment digits in a black box: lit segments
 in the game's full red (12'hf00, that of GAME OVER and +200), unlit
 segments black, so the panel adds no colour the game does not show. With
 pro = 1 the Pro board's YOUR SCORE 10000POINT lamp follows the same rule:
-12'hf00 lit, black unlit. The Pro cabinet's SUPER RACER SCORE display and
-its TODAY'S HIGH SCORE 10000PT. lamp are kept by sheet K's logic but not
-drawn (Aldo, 8 November). It keeps each row as sheet J's outputs show it during that row's scan, so
+12'hf00 lit, black unlit. The Pro board's box is taller: above 1ST are the two
+bonus lamp bars and SUPER RACER, the cabinet's SUPER RACER SCORE display from
+sheet K, with its TODAY'S HIGH SCORE 10000PT. lamp drawn as a fifth digit, so
+the whole score shows (Aldo, 27 December). It is dark until a game passes
+9999. The panel keeps each row as sheet J's outputs show it during that row's scan, so
 the flashing row blinks as on the panel. The row captions are the panel's
 printing, not drawn by the board. It is shown only while button 3
 (Scoreboard, Y by default) is held, in play or between games, and at no other
@@ -180,12 +182,12 @@ AF: MCLR falling with EXTEND set), not by sheet I.
 
 The original board forgets its scores at power-off: /INI. RESET lets 11A run
 freely, which writes 0000 to every address. The core keeps them instead.
-`jtmonacogp_rank.v` with `KEEP = 1` differs from the drawing in three ways, and
+`monacogp_rank.v` with `KEEP = 1` differs from the drawing in three ways, and
 `KEEP = 0` (the pin-wired reference tests) is the drawing:
 
-- The memory is a block RAM in `mem.yaml` (`score`, 256 x 16 bits). `scoreptr`
-  holds 9F's value when a search ends. Together they are JTFRAME's NVRAM file,
-  514 bytes: `JTFRAME_IOCTL_RD` in `macros.def`, `<nvram>` in the MRA.
+- The memory is a block RAM in `mister/rtl/monacogp_mem.v` (`score`, 256 x 16 bits). `scoreptr`
+  holds 9F's value when a search ends. Together they are the NVRAM file,
+  514 bytes: `<nvram>` in the MRA.
 - Nothing is written, and ADR INC. does not step, between /INI. RESET and the
   first rise of GAME. 9F takes the saved value during /INI. RESET, so a game
   never overwrites the scores of earlier sessions until the 256 addresses

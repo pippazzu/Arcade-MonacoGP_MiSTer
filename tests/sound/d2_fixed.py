@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Fixed-point twin of the D-2 Verilog (jtmonacogp_snd_d2.v,
-jtmonacogp_snd_d2vco.v) and the generator of their constants and tables
-(jtmonacogp_snd_d2.vh).
+"""Fixed-point twin of the D-2 Verilog (monacogp_snd_d2.v,
+monacogp_snd_d2vco.v) and the generator of their constants and tables
+(monacogp_snd_d2.vh).
 
 The arithmetic is the Verilog's, operation for operation, with the D-3
 twin's conventions (d3_fixed.py): signals 2^28 per volt in 36 bits,
 capacitor states 2^44 per volt in 52 bits, products mul(a, b, s) =
 (a*b + 2^(s-1)) >> s with a 27-bit coefficient, tables read at two
 neighbouring entries and interpolated. The MC3340s are the D-6/D-7 twin's
-(d67_fixed.mc3340, one shared jtmonacogp_snd_mc3340 in the Verilog).
+(d67_fixed.mc3340, one shared monacogp_snd_mc3340 in the Verilog).
 Currents are carried as volts across a stated resistance. The
 floating-point model (d2_model.py) supplies every value; this file only
 quantizes it.
 
-  d2_fixed.py vh DIR      write jtmonacogp_snd_d2.vh into DIR
+  d2_fixed.py vh DIR      write monacogp_snd_d2.vh into DIR
   d2_fixed.py check [S]   compare with the floating-point model (scenario
                           of d2_reference.py, S seconds, default 6)
 """
@@ -147,7 +147,7 @@ class IntegFixed:
         self.q-=tab(self.tin,s-vm)-tab(self.tout,vm-s)
 
 class VcoFixed:
-    """The 555, node W and the sawtooth VCO (jtmonacogp_snd_d2vco.v)."""
+    """The 555, node W and the sawtooth VCO (monacogp_snd_d2vco.v)."""
     def __init__(self):
         c=C
         self.v47=0; self.o555=True
@@ -342,5 +342,5 @@ def check(seconds=6.0):
         print("float",sw["a"][:30]); print("fixed",sw["b"][:30])
 
 if __name__=="__main__":
-    if sys.argv[1]=="vh": write_vh(Path(sys.argv[2])/"jtmonacogp_snd_d2.vh")
+    if sys.argv[1]=="vh": write_vh(Path(sys.argv[2])/"monacogp_snd_d2.vh")
     elif sys.argv[1]=="check": check(float(sys.argv[2]) if len(sys.argv)>2 else 6.0)

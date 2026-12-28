@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Sheet F control logic. The RTL (jtmonacogp_control.v) and the pin-wired
+// Sheet F control logic. The RTL (monacogp_control.v) and the pin-wired
 // reference (tests/sheet_f_reference.v) see the same pseudo-random stimulus,
 // which changes only at pixel boundaries, on the real sheet E raster.
 //
@@ -42,8 +42,8 @@ module tb_control #(parameter FAST = 0, parameter integer FRAMES = 30,
     wire pcen, p2cen;
     wire [8:0] h,v,x,y,hp,vp;
     wire hb,vb,hs,vs;
-    jtmonacogp_cen u_cen(.clk(clk),.cen14(p2cen),.cen7(pcen));
-    jtmonacogp_timing u_timing(.clk(clk),.rst(rst),.pxl_cen(pcen),.h(h),.v(v),
+    monacogp_x1_cen u_cen(.clk(clk),.cen14(p2cen),.cen7(pcen));
+    monacogp_timing u_timing(.clk(clk),.rst(rst),.pxl_cen(pcen),.h(h),.v(v),
         .hblank(hb),.vblank(vb),.hs(hs),.vs(vs),.x(x),.y(y),.hpos(hp),.vpos(vp));
 
     // One-shot widths. The reference computes them from R and C.
@@ -75,7 +75,7 @@ module tb_control #(parameter FAST = 0, parameter integer FRAMES = 30,
     wire [7:0] d_ic19, d_ic40, d_vpos;
     wire [6:0] d_hpos;
     wire [36:0] d_dbg, d_live;
-    jtmonacogp_control #(.IC1A_PIXELS(N1),.IC1B_PIXELS(N1),.IC43A_PIXELS(N43A),
+    monacogp_control #(.IC1A_PIXELS(N1),.IC1B_PIXELS(N1),.IC43A_PIXELS(N43A),
         .IC43B_PIXELS(N43B),.IC49_PIXELS(N49)) dut(
         .clk(clk),.rst(rst),.pxl_cen(pcen),
         .h4(h[4]),.h5(h[5]),.h6(h[6]),.h8(h[8]),.hs(hs),.v(v[7:4]),

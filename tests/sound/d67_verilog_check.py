@@ -6,7 +6,7 @@ SPICE reference.
   d67_verilog_check.py stim OUTDIR [STEPS]   write the testbench's inputs
                                              (OUTDIR/d67_stim.txt)
   d67_verilog_check.py check OUTDIR          check tests/tb_snd_d67.v's run:
-      1. jtmonacogp_snd_d67.vh is what d67_fixed.py generates now;
+      1. monacogp_snd_d67.vh is what d67_fixed.py generates now;
       2. every step of OUTDIR/snd_d67_steps.txt equals the fixed-point twin
          (d67_fixed.D67Fixed), bit for bit;
       3. (full run) its window features are within the tolerances of the
@@ -45,10 +45,10 @@ def stim(outdir,n=N_STEPS):
 def check(outdir,r109=0):
     out=Path(outdir)
     with tempfile.TemporaryDirectory() as td:
-        X.write_vh(Path(td)/"jtmonacogp_snd_d67.vh")
-        if not filecmp.cmp(Path(td)/"jtmonacogp_snd_d67.vh",
-                           ROOT/"cores/monacogp/hdl/jtmonacogp_snd_d67.vh",shallow=False):
-            print("FAIL: jtmonacogp_snd_d67.vh differs from what d67_fixed.py generates")
+        X.write_vh(Path(td)/"monacogp_snd_d67.vh")
+        if not filecmp.cmp(Path(td)/"monacogp_snd_d67.vh",
+                           ROOT/"cores/monacogp/hdl/monacogp_snd_d67.vh",shallow=False):
+            print("FAIL: monacogp_snd_d67.vh differs from what d67_fixed.py generates")
             sys.exit(1)
     tw=X.D67Fixed(r109); n=0; bad=0; rows=[]
     with open(out/"snd_d67_steps.txt") as fh:

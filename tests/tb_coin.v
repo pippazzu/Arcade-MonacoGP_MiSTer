@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Sheet A coin, timer and extended-play logic. The RTL (jtmonacogp_coin.v)
+// Sheet A coin, timer and extended-play logic. The RTL (monacogp_coin.v)
 // and the pin-wired reference (tests/sheet_a_reference.v) see the same
 // stimulus on the real sheet E raster (V2 is the raster's V2).
 //
@@ -53,8 +53,8 @@ module tb_coin #(parameter integer FAST = 1, RANDOM_FRAMES = 30, FULL_FRAMES = 1
     wire pcen, p2cen;
     wire [8:0] h,v,x,y,hp,vp;
     wire hb,vb,hs,vs;
-    jtmonacogp_cen u_cen(.clk(clk),.cen14(p2cen),.cen7(pcen));
-    jtmonacogp_timing u_timing(.clk(clk),.rst(rst),.pxl_cen(pcen),.h(h),.v(v),
+    monacogp_x1_cen u_cen(.clk(clk),.cen14(p2cen),.cen7(pcen));
+    monacogp_timing u_timing(.clk(clk),.rst(rst),.pxl_cen(pcen),.h(h),.v(v),
         .hblank(hb),.vblank(vb),.hs(hs),.vs(vs),.x(x),.y(y),.hpos(hp),.vpos(vp));
 
     // ---------------- Stimulus (changes at the 7 MHz edge)
@@ -70,7 +70,7 @@ module tb_coin #(parameter integer FAST = 1, RANDOM_FRAMES = 30, FULL_FRAMES = 1
     wire d_cccl, d_8000, d_mute, d_hi_n, d_ini_n, d_meter, d_lamp, busy, d_snd_n;
     wire [3:0] d_t1, d_t2;
     wire [27:0] d_dbg;
-    jtmonacogp_coin #(.TILT_PIXELS(NTILT),.IC49_PIXELS(N49),.HI_PIXELS(NHI),
+    monacogp_coin #(.TILT_PIXELS(NTILT),.IC49_PIXELS(N49),.HI_PIXELS(NHI),
         .T555_FIRST(N5F),.T555_HIGH(N5H),.T555_LOW(N5L)) dut(
         .clk(clk),.rst(rst),.pxl_cen(pcen),
         .coin_sw(coin_sw),.test_sw(test_sw),.credit_sw(credit_sw),.two_play(two_play),.tilt_n(tilt_n),

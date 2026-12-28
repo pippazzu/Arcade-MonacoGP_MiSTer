@@ -50,7 +50,7 @@ From the sheet N wiring:
 
 Note: `trace/BONUS_INPUTS_TRACE.md` calls D6 · D7 the "fast bits" and says the
 bridge one-shot is "held clear unless the fast bits are set". The gates it
-transcribes, and the RTL in `cores/monacogp/hdl/jtmonacogp_bonus.v`, give the
+transcribes, and the RTL in `cores/monacogp/hdl/monacogp_bonus.v`, give the
 opposite, which matches the card. Only that prose needs correcting.
 
 ### The +200 graphic

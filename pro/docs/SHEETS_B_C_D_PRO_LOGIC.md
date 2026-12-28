@@ -256,7 +256,7 @@ IC36). 100-C to M is taken after IC34.
   D-EXTEND low the term is high and nothing below acts.
 - **The blue-only pull-down.** 7417 (11 → 10) and R8 470 Ω pull the BLUE
   node down while the term is low. With R9 470 Ω up and 10 kΩ down
-  (normalised to the full level, as `jtmonacogp_colour.v` does):
+  (normalised to the full level, as `monacogp_colour.v` does):
 
   | Blue gun on, and | Level (of 15) |
   |---|---|
@@ -307,18 +307,18 @@ on screen at a time.
 Behind `pro` (the game's `PRO` parameter); with `pro` = 0 every output is as
 before.
 
-- `jtmonacogp_motion.v` (B): IC72, with the parameter `IC72A` (0 as drawn,
+- `monacogp_motion.v` (B): IC72, with the parameter `IC72A` (0 as drawn,
   1 the numeral read as 6, the default, 2 a missing D wire to pin 6); IC70;
   IC29 in front of IC111 and IC110. IC72 steps at the host clock after
   Vs/512 rises, since Vs/512 comes from sheet H's frame counter.
-- `jtmonacogp_scenery.v` (D): Pro IC34, IC41, IC113 and IC36 in the settled
+- `monacogp_scenery.v` (D): Pro IC34, IC41, IC113 and IC36 in the settled
   model of the sheet; the rewired pre-stage clock and EXT. 500 clear;
   /D-GAME on the clear NOR; the new outputs D-TIME, SLOW, BELT, SLIP and
   100-C. /ACCI. AREA is not formed (U4: sheet F's model already ANDs the
   three nets). SLIP is not connected yet (sheet H).
-- `jtmonacogp_colour.v` (C): the regated blue term and the R8 dimming
+- `monacogp_colour.v` (C): the regated blue term and the R8 dimming
   (outputs `bdim_hi`, `bdim_lo`; blue levels 8 and 5 as above).
-- `jtmonacogp_game.v`: Vs/512 is sheet H's frame counter bit (also PR-39's
+- `monacogp_game.v`: Vs/512 is sheet H's frame counter bit (also PR-39's
   A1); D-EXTEND and /D-EXTEND go to sheets C, D and M; 100-C to M comes from
   D's multiplexer.
 - Power-up: the core clears IC72 and IC41 at reset, so without a coin the

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Sound sheet D-3/7 (MY CAR SOUND, the engine) as a stepped model.
 
-Floating-point twin of the Verilog (cores/monacogp/hdl/jtmonacogp_snd_d3.v):
+Floating-point twin of the Verilog (cores/monacogp/hdl/monacogp_snd_d3.v):
 same step (sound_parts.DT), same order of updates, same tables. The circuit
 is docs/trace/SOUND_D3_TRACE.md; spice/d3_mycar.cir is the pin-wired
 reference it is checked against (d3_check.py). Equations: docs/SOUND_LOGIC.md.

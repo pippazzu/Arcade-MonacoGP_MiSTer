@@ -5,7 +5,7 @@ module tb_timing;
     always #20 clk=~clk;
     wire [8:0] h,v,x,y,hp,vp,rh,rv;
     wire hb,vb,hs,vs,rhb,rvb,rhs,rvs;
-    jtmonacogp_timing dut(clk,rst,1'b1,h,v,hb,vb,hs,vs,x,y,hp,vp);
+    monacogp_timing dut(clk,rst,1'b1,h,v,hb,vb,hs,vs,x,y,hp,vp);
     sheet_e_reference refboard(clk & run,run,rh,rv,rhb,rvb,rhs,rvs);
     integer n,active_pixels=0,hs_pixels=0,vs_pixels=0;
     integer hblank_pixels=0,vblank_pixels=0;

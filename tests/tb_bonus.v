@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Pro sheet N, the bonus circuit. The RTL (jtmonacogp_bonus.v) and the
+// Pro sheet N, the bonus circuit. The RTL (monacogp_bonus.v) and the
 // pin-wired reference (tests/pro_sheet_n_reference.v) see the same stimulus,
 // in three pairs: one for each setting of DU_LAG (0, the default, 1 and 2),
 // the order at game over with 0 or 15 stored bonuses that the drawing does
@@ -42,7 +42,7 @@ module tb_bonus #(parameter integer FAST = 1, LINE_PX = 2, RANDOM_PX = 400000,
                        N107A = px123(2.2e7), N107B = px123(3.3e6);
 
     wire pcen, p2cen;
-    jtmonacogp_cen u_cen(.clk(clk),.cen14(p2cen),.cen7(pcen));
+    monacogp_x1_cen u_cen(.clk(clk),.cen14(p2cen),.cen7(pcen));
 
     // ---------------- Stimulus (changes at the 7 MHz edge)
     reg [9:0] vcnt = 0;
@@ -99,7 +99,7 @@ module tb_bonus #(parameter integer FAST = 1, LINE_PX = 2, RANDOM_PX = 400000,
         wire d_snd, d_bp_n, d_ge_n, d_cp, d_cp_n, busy;
         wire [3:0] d_bonus;
         wire [23:0] d_dbg;
-        jtmonacogp_bonus #(.IC100A_PIXELS(N100A),.IC100B_PIXELS(N100B),
+        monacogp_bonus #(.IC100A_PIXELS(N100A),.IC100B_PIXELS(N100B),
             .IC107A_PIXELS(N107A),.IC107B_PIXELS(N107B),.DU_LAG(g)) dut(
             .clk(clk),.rst(rst),.pxl_cen(pcen),
             .v2(v2),.v4(v4),.v5(v5),.coin_test_n(coin_test_n),.ini_reset_n(ini_reset_n),
