@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// The MiSTer-devel build's sound (mister/rtl/monacogp_sound.v): the sound
+// The MiSTer-devel build's sound (rtl/monacogp_sound.v): the sound
 // board on its own 48 MHz clock beside the game's 42.954545 MHz, and the
 // crossings into it. Verilator (--timing); the clocks are exact to 1 fs.
 //

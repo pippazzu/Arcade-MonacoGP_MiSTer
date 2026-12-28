@@ -57,7 +57,7 @@ def main():
     build.mkdir(parents=True,exist_ok=True)
     hdl=ROOT/"cores/monacogp/hdl"
     fix=ROOT/"tests/fixtures"
-    shell=ROOT/"mister/rtl"
+    shell=ROOT/"rtl"
     provenance,original=describe_rom(args.rom,args.synthetic)
     lines=[provenance]
     log_lock=threading.Lock()
@@ -311,13 +311,13 @@ def main():
         # A simulation that stops advancing time would otherwise run forever.
         run([vvp,exe,f"+ROM={args.rom.resolve()}",f"+OUT={build}"],
             timeout=SIM_TIMEOUT)
-    # The MiSTer shell (mister/rtl): its wheel, its sound clock crossings and
+    # The MiSTer shell (rtl): its wheel, its sound clock crossings and
     # its inputs.
     shell_rtl=[shell/f for f in ("monacogp_top.v","monacogp_game.v","monacogp_mem.v",
                "monacogp_sound.v","monacogp_cen.v","monacogp_wheel.v","mister-devel/spinner.sv")]
     def wheel_task():
         run(ivbase+["-g2012","-Wall","-Wno-timescale","-s","tb_mister_wheel","-o",build/"mister_wheel.vvp",
-            ROOT/"tests/tb_mister_wheel.v",ROOT/"mister/rtl/monacogp_wheel.v",ROOT/"mister/rtl/mister-devel/spinner.sv"])
+            ROOT/"tests/tb_mister_wheel.v",ROOT/"rtl/monacogp_wheel.v",ROOT/"rtl/mister-devel/spinner.sv"])
         run([vvp,build/"mister_wheel.vvp"])
     tasks.append(wheel_task)
     # Its sound board on its own 48 MHz clock and the crossings into it,
@@ -327,12 +327,12 @@ def main():
         vdir=build/"mister_sound_obj"
         run([verilator,"--binary","--timing","-O3","-Wno-fatal","-Wno-lint","-Wno-WIDTH","-j","2","-DSIMULATION",
              "-I"+str(hdl),"-Mdir",vdir,"--top-module","tb_mister_sound",ROOT/"tests/tb_mister_sound.v",
-             ROOT/"mister/rtl/monacogp_sound.v",ROOT/"mister/rtl/monacogp_mem.v",hdl/"monacogp_snd_board.v",
+             ROOT/"rtl/monacogp_sound.v",ROOT/"rtl/monacogp_mem.v",hdl/"monacogp_snd_board.v",
              hdl/"monacogp_snd_d3.v",hdl/"monacogp_snd_mix.v"]+snd+d67+d2+d1+d5,timeout=SIM_TIMEOUT)
         run([vdir/"Vtb_mister_sound"],timeout=SIM_TIMEOUT)
     tasks.append(mister_sound_task)
     # the game files, in the order Quartus compiles them
-    game_files=[hdl/f for f in re.findall(r"cores/monacogp/hdl/(\S+\.v)",(ROOT/"mister/files.qip").read_text())]
+    game_files=[hdl/f for f in re.findall(r"cores/monacogp/hdl/(\S+\.v)",(ROOT/"files.qip").read_text())]
     # Its inputs as hps_io gives them, read where the game takes them
     # (tests/tb_mister_inputs.v)
     def inputs_task(part):

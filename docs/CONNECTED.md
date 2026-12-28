@@ -1,6 +1,6 @@
 # Connected sheets (display 5)
 
-`mister/rtl/monacogp_game.v` connects the sheet modules to each
+`rtl/monacogp_game.v` connects the sheet modules to each
 other behind the OSD *Display* options **Connected sheets** (the picture in
 sheet C's colours, `monacogp_colour.v`, [SHEET_C_LOGIC.md](SHEET_C_LOGIC.md))
 and **Connected false colour** (the same in development colours): sheets A
@@ -23,7 +23,7 @@ stimulus. It is not the complete game:
   only while button 5 (Scoreboard) is held (`monacogp_panel.v`, not
   original circuitry);
 - the handle board (96599) is in (31 October, `monacogp_handle.v`): its
-  two optical sensors come from `mister/rtl/monacogp_wheel.v`, which a spinner, the
+  two optical sensors come from `rtl/monacogp_wheel.v`, which a spinner, the
   mouse or the joystick's left/right turn (STEERING_TRACE.md);
 - sheet G draws the player car, the headlight, the explosion and the
   splash (31 October, SHEET_G_LOGIC.md);
@@ -139,7 +139,7 @@ meet on the same raster position, the game module lines them up:
 | shift lever | up: high gear (NC closed), down: low gear (NO closed), button 2 changes over |
 | IC27 pin 3, IC51 pin 3 (not drawn) | high |
 
-The handle board's pulses come from `mister/rtl/monacogp_wheel.v`: 12 wheel
+The handle board's pulses come from `rtl/monacogp_wheel.v`: 12 wheel
 steps a frame from the joystick at the Normal wheel speed, three handle
 pulses a frame; the real rate depends on how fast the wheel turns and on the
 slotted disc, which is not drawn.

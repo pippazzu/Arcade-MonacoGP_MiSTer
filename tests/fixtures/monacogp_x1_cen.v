@@ -2,7 +2,7 @@
 // X1 frequency is provisional; see docs/TIMING.md. Enables, never fabric clocks.
 //
 // The enables run freely and have no reset, like the X1 oscillator they stand
-// for. Used by the sheet benches only; the core has mister/rtl/monacogp_cen.v.
+// for. Used by the sheet benches only; the core has rtl/monacogp_cen.v.
 module monacogp_x1_cen #(
     parameter integer CLK_HZ = 48000000,
     parameter integer X1_HZ  = 14305000

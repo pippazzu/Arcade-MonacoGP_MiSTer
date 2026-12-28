@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // The MiSTer-devel build's inputs (plan milestone 3): hps_io's joystick,
 // analog pedal, trigger, spinner, mouse and DIP file driven into
-// mister/rtl/monacogp_top.v as hps_io gives them, and read where the game
+// rtl/monacogp_top.v as hps_io gives them, and read where the game
 // takes them: the cabinet stand-in (monacogp_gtest.v: coin, credit, the
 // pedal's two lines, the gear lever, the changeover switch), the handle board
 // (monacogp_handle.v: HAN-L-CP and HAN-R-CP) and the board selection.

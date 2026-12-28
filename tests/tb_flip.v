@@ -29,7 +29,7 @@ module tb_flip;
     monacogp_flip dut(.clk(clk),.rst(rst),.pxl_cen(pcen),.flip(flip),.active(active),
         .x(x),.y(y),.vb(vb),.rgb_in(pat),.rgb_out(out),
         .ram_wr_addr(ram_wa),.ram_rd_addr(ram_ra),.ram_data(ram_d),.ram_we(ram_we),.ram_q(ram_q));
-    // The three buffers as the core makes them (mister/rtl/monacogp_mem.v)
+    // The three buffers as the core makes them (rtl/monacogp_mem.v)
     genvar b;
     generate for (b = 0; b < 3; b = b + 1) begin : g_buf
         monacogp_dpram16 #(.AW(15)) u_ram(clk,ram_wa,ram_d[b*16+:16],ram_we,,ram_ra,ram_q[b*16+:16]);

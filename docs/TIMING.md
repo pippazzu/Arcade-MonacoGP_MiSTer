@@ -105,7 +105,7 @@ differences, both errors in the redraw:
   The redraw makes the same NAND-for-NOR substitution for sheet G IC57.
 
 The core runs at 42.954545 MHz with one pixel enable every six clocks
-(`mister/rtl/monacogp_cen.v`). The sheet benches use an accumulator at 48 MHz.
+(`rtl/monacogp_cen.v`). The sheet benches use an accumulator at 48 MHz.
 There are exactly 1,430,500 master enables and 715,250 pixel enables per
 4,800,000 host cycles. Pixel intervals alternate between six and seven host
 cycles. This preserves the average rate, **not** the original crystal's uniform

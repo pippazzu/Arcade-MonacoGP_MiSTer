@@ -1,6 +1,6 @@
 # Monaco GP on Template_MiSTer
 
-This folder builds Monaco GP and Pro Monaco GP for MiSTer on MiSTer-devel's
+The project in the top folder builds Monaco GP and Pro Monaco GP for MiSTer on MiSTer-devel's
 Template_MiSTer framework. The framework code is MiSTer-devel's, unchanged:
 Template_MiSTer's `sys/` and the MCR cores' `spinner.sv`
 (`rtl/mister-devel/`). The boards' sheet modules are in
@@ -86,15 +86,14 @@ Template_MiSTer's `sys/` and the MCR cores' `spinner.sv`
 
 ## Building
 
-Quartus 17.0 Lite, as for any MiSTer core. Do not edit files in this folder
-while Quartus is compiling here: it rereads `files.qip` and rewrites the
+Quartus 17.0 Lite, as for any MiSTer core. Do not edit the project's files
+while Quartus is compiling them: it rereads `files.qip` and rewrites the
 `.qsf`. Build from a copy instead:
 
 ```
-mkdir -p build/mister_shell/cores/monacogp
-cp -r mister build/mister_shell/
-cp -r cores/monacogp/hdl build/mister_shell/cores/monacogp/
-cd build/mister_shell/mister
+mkdir -p build/mister_shell
+cp -r Arcade-MonacoGP.* files.qip rtl sys cores build/mister_shell/
+cd build/mister_shell
 quartus_sh --flow compile Arcade-MonacoGP
 ```
 

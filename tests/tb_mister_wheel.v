@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// The MiSTer-devel build's steering wheel (mister/rtl/monacogp_wheel.v with
+// The MiSTer-devel build's steering wheel (rtl/monacogp_wheel.v with
 // MiSTer-devel's spinner.sv). Lines come faster than on MiSTer (one every 8
 // clocks, 264 a frame) to keep the run short; only their counts matter.
 // Checked: the sensor pair only ever moves one Gray step (00, 01, 11, 10 is

@@ -185,7 +185,7 @@ freely, which writes 0000 to every address. The core keeps them instead.
 `monacogp_rank.v` with `KEEP = 1` differs from the drawing in three ways, and
 `KEEP = 0` (the pin-wired reference tests) is the drawing:
 
-- The memory is a block RAM in `mister/rtl/monacogp_mem.v` (`score`, 256 x 16 bits). `scoreptr`
+- The memory is a block RAM in `rtl/monacogp_mem.v` (`score`, 256 x 16 bits). `scoreptr`
   holds 9F's value when a search ends. Together they are the NVRAM file,
   514 bytes: `<nvram>` in the MRA.
 - Nothing is written, and ADR INC. does not step, between /INI. RESET and the

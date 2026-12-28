@@ -4,7 +4,7 @@
 // tilt switches, the accelerator unit's two lines and the shift lever; the
 // changeover switch (1 COIN 1 PLAY or 2 PLAY) comes from the DIP menu. Sheet
 // I's score lines come from monacogp_score.v and the handle pulses from
-// monacogp_handle.v (fed by the wheel, mister/rtl/monacogp_wheel.v) since 31 October.
+// monacogp_handle.v (fed by the wheel, rtl/monacogp_wheel.v) since 31 October.
 module monacogp_gtest(
     input            clk, rst,
     input            enable,            // the connected game is on screen
