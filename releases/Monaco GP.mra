@@ -2,6 +2,7 @@
 <misterromdescription>
   <name>Monaco GP</name>
   <setname>monacogp</setname>
+  <mameversion>0289</mameversion>
   <rbf>MonacoGP</rbf>
   <year>1979</year>
   <manufacturer>Sega</manufacturer>

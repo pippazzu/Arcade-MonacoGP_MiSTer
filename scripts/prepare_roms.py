@@ -71,7 +71,7 @@ def mra_text(manifest, pro=False):
     root = ET.Element("misterromdescription")
     for key,value in [
         ("name","Pro Monaco GP" if pro else "Monaco GP"),
-        ("setname","promonacogp" if pro else "monacogp"), ("rbf","MonacoGP"),
+        ("setname","promonacogp" if pro else "monacogp"), ("mameversion","0289"), ("rbf","MonacoGP"),
         ("year","1980" if pro else "1979"), ("manufacturer","Sega"),
         ("category","Racing"),
         ("rotation","vertical (cw)"),
