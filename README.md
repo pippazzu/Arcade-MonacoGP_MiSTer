@@ -18,6 +18,7 @@ No known dump of Pro Monaco GP's three extra PROMs exists. They are simple enoug
 - **Acceleration:** analog acceleration is enabled via right analog stick, or R trigger if you use a compatible MiSTer main unstable. Real boards only have four possible accelerator steps, including 0. The Accelerate button is ignored while the stick or trigger is in use.
 - **Steering:** dial, mouse, d-pad, or analog steering via left analog stick (four speeds).
 - **Gear:** a lever on the real board, a toggle (B button) in this core.
+- **Saved button maps:** the button order changed in the 20261229 build. If you saved a map with an older build, define the buttons again.
 
 ## Not on the original board
 
